@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Услуги - Зъбландия | Детска дентална клиника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#6C5CE7;--turquoise:#00CEC9;--yellow:#FFEAA7;--white:#fff;--dark:#2d3436;--light-purple:#a29bfe;--bg:#f8f7ff}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',sans-serif;color:var(--dark);background:var(--bg);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(108,92,231,.1);padding:0 5%}
+nav .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.5rem;color:var(--purple)}
+nav .logo svg{width:40px;height:40px}
+nav ul{display:flex;list-style:none;gap:28px}
+nav ul a{font-weight:600;font-size:.95rem;color:var(--dark);transition:color .3s}
+nav ul a:hover,nav ul a.active{color:var(--purple)}
+nav .cta-btn{background:var(--purple);color:#fff;padding:10px 24px;border-radius:50px;font-weight:700;font-size:.9rem;transition:transform .3s,box-shadow .3s}
+nav .cta-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(108,92,231,.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:25px;height:3px;background:var(--purple);border-radius:3px}
+.page-header{padding:140px 5% 80px;text-align:center;background:linear-gradient(135deg,#f8f7ff 0%,#e8e4ff 50%,#dff9f8 100%);position:relative}
+.page-header::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:80px;background:var(--white);clip-path:ellipse(55% 100% at 50% 100%)}
+.page-header h1{font-size:2.8rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.page-header p{font-size:1.1rem;color:#636e72;max-width:520px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:2.2rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.section-title p{font-size:1.05rem;color:#636e72;max-width:550px;margin:0 auto}
+.blob-divider{width:100%;overflow:hidden;line-height:0}
+.blob-divider svg{width:100%;height:auto;display:block}
+/* SERVICES */
+.services-section{padding:80px 5%;background:var(--white)}
+.services-section .container{max-width:1100px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.svc-card{display:flex;gap:24px;background:var(--bg);border-radius:24px;padding:32px;transition:transform .3s,box-shadow .3s;align-items:flex-start}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(108,92,231,.12)}
+.svc-card .icon-wrap{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.svc-card .icon-wrap svg{width:40px;height:40px}
+.svc-card h3{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:6px}
+.svc-card p{font-size:.9rem;color:#636e72;line-height:1.7}
+.svc-card .tag{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:700;color:#fff}
+.tag-purple{background:var(--purple)}
+.tag-turquoise{background:var(--turquoise)}
+.tag-yellow{background:#f0c040;color:var(--dark)}
+/* AGE GUIDE */
+.age-guide{padding:80px 5%;background:linear-gradient(135deg,var(--purple),#8577ed);color:#fff}
+.age-guide .container{max-width:1100px;margin:0 auto}
+.age-guide .section-title h2{color:#fff}
+.age-guide .section-title p{color:rgba(255,255,255,.85)}
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.age-card{background:rgba(255,255,255,.12);backdrop-filter:blur(5px);border-radius:24px;padding:32px 24px;text-align:center;transition:transform .3s}
+.age-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.18)}
+.age-card .age-range{font-size:2rem;font-weight:700;color:var(--yellow);margin-bottom:6px}
+.age-card .age-label{font-size:.9rem;font-weight:600;margin-bottom:14px;opacity:.9}
+.age-card ul{list-style:none;text-align:left;font-size:.85rem;line-height:1.8}
+.age-card ul li::before{content:'';display:inline-block;width:8px;height:8px;background:var(--yellow);border-radius:50%;margin-right:8px}
+/* FAQ */
+.faq{padding:80px 5%;background:var(--bg)}
+.faq .container{max-width:800px;margin:0 auto}
+.faq-item{background:var(--white);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 10px rgba(108,92,231,.06)}
+.faq-item summary{padding:20px 24px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;color:var(--dark);transition:color .3s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'';width:10px;height:10px;border-right:2.5px solid var(--purple);border-bottom:2.5px solid var(--purple);transform:rotate(45deg);transition:transform .3s;flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(-135deg)}
+.faq-item summary:hover{color:var(--purple)}
+.faq-item .answer{padding:0 24px 20px;font-size:.95rem;color:#636e72;line-height:1.7}
+/* FOOTER */
+footer{background:var(--purple);color:#fff;padding:50px 5% 24px}
+footer .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{font-weight:700;margin-bottom:16px;font-size:1rem}
+footer p,footer a{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.8}
+footer a:hover{color:var(--yellow)}
+footer .footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.6)}
+footer .footer-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;margin-bottom:12px}
+footer .footer-logo svg{width:32px;height:32px}
+@media(max-width:900px){
+.services-grid{grid-template-columns:1fr}
+.age-grid{grid-template-columns:repeat(2,1fr)}
+footer .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:var(--white);flex-direction:column;padding:20px;gap:16px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+nav ul.open{display:flex}
+.burger{display:flex}
+.page-header h1{font-size:2rem}
+.age-grid{grid-template-columns:1fr}
+footer .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-inner">
+<a href="index.html" class="logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#6C5CE7"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#a29bfe"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#a29bfe"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</a>
+<ul id="navMenu">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html" class="active">Услуги</a></li>
+<li><a href="prices.html">Ценоразпис</a></li>
+<li><a href="contact.html">Контакти</a></li>
+</ul>
+<a href="contact.html" class="cta-btn">Запази час</a>
+<button class="burger" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="Меню">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<section class="page-header">
+<h1>Нашите услуги</h1>
+<p>Пълен спектър от детска дентална грижа &mdash; от първия зъб до тийнейджърската усмивка.</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section reveal">
+<div class="container">
+<div class="services-grid">
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#e8e4ff">
+<svg viewBox="0 0 40 40" fill="none"><path d="M20 6 C26 6 30 12 30 20 C30 26 26 34 23 37 C21 39 20 40 20 40 C20 40 19 39 17 37 C14 34 10 26 10 20 C10 12 14 6 20 6Z" fill="#fff" stroke="#6C5CE7" stroke-width="2"/><circle cx="16" cy="18" r="2" fill="#6C5CE7"/><circle cx="24" cy="18" r="2" fill="#6C5CE7"/><path d="M16 25 Q20 29 24 25" stroke="#6C5CE7" stroke-width="1.5" fill="none"/></svg>
+</div>
+<div>
+<h3>Първи преглед</h3>
+<p>Запознаване с кабинета и екипа. Внимателен оглед на устната кухина. Съвети за хигиена, съобразени с възрастта. За деца до 3 години &mdash; безплатно.</p>
+<span class="tag tag-purple">от 0 г.</span>
+</div>
+</div>
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#dff9f8">
+<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#00CEC9" stroke-width="2" fill="none"/><path d="M20 12 v16 M12 20 h16" stroke="#00CEC9" stroke-width="2.5" stroke-linecap="round"/></svg>
+</div>
+<div>
+<h3>Профилактика и флуорна защита</h3>
+<p>Професионално почистване, полиране и нанасяне на флуориден лак за укрепване на емайла. Обучение за правилно четкане.</p>
+<span class="tag tag-turquoise">от 1 г.</span>
+</div>
+</div>
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#fff8e0">
+<svg viewBox="0 0 40 40" fill="none"><path d="M12 28 C12 16 16 10 20 10 C24 10 28 16 28 28" stroke="#f0c040" stroke-width="2" fill="none"/><path d="M12 28 L16 34 M28 28 L24 34" stroke="#f0c040" stroke-width="2" stroke-linecap="round"/><path d="M14 20 h12" stroke="#f0c040" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<div>
+<h3>Силанти</h3>
+<p>Запечатване на фисурите на постоянните кътници с тънък защитен слой. Предотвратява натрупването на бактерии и развитието на кариес.</p>
+<span class="tag tag-yellow">от 6 г.</span>
+</div>
+</div>
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#e8e4ff">
+<svg viewBox="0 0 40 40" fill="none"><rect x="10" y="12" width="20" height="18" rx="4" stroke="#6C5CE7" stroke-width="2" fill="none"/><circle cx="20" cy="21" r="5" stroke="#6C5CE7" stroke-width="2" fill="none"/><path d="M20 19 v4 l2.5 1.5" stroke="#6C5CE7" stroke-width="1.5" stroke-linecap="round"/></svg>
+</div>
+<div>
+<h3>Лечение на кариес</h3>
+<p>Безболезнено отстраняване на кариес с модерен лазер и композитни пломби в забавни цветове. Детето избира цвета!</p>
+<span class="tag tag-purple">всички възрасти</span>
+</div>
+</div>
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#dff9f8">
+<svg viewBox="0 0 40 40" fill="none"><path d="M10 16 C10 16 14 10 20 10 C26 10 30 16 30 16" stroke="#00CEC9" stroke-width="2" fill="none"/><path d="M12 22 h16 M12 26 h16 M12 30 h16" stroke="#00CEC9" stroke-width="1.5" stroke-linecap="round"/><rect x="10" y="16" width="20" height="18" rx="2" stroke="#00CEC9" stroke-width="2" fill="none"/></svg>
+</div>
+<div>
+<h3>Ортодонтия за деца</h3>
+<p>Ранна оценка на захапката (от 4 г.). Лечение с подвижни апарати, пластинки и брекети. Проследяване на растежа.</p>
+<span class="tag tag-turquoise">от 4 г.</span>
+</div>
+</div>
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#fff8e0">
+<svg viewBox="0 0 40 40" fill="none"><path d="M14 14 L20 8 L26 14 L26 26 L20 32 L14 26Z" stroke="#f0c040" stroke-width="2" fill="none"/><path d="M20 16 v8 M16 20 h8" stroke="#f0c040" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<div>
+<h3>Детска хирургия</h3>
+<p>Екстракция на млечни зъби, лечение на кисти, подрязване на френулум. Всичко под местна анестезия или седация.</p>
+<span class="tag tag-yellow">по преценка</span>
+</div>
+</div>
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#e8e4ff">
+<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#6C5CE7" stroke-width="2" fill="none"/><path d="M20 10 C14 14 12 20 20 30 C28 20 26 14 20 10Z" fill="#a29bfe" opacity=".4"/><path d="M15 20 Q20 12 25 20" stroke="#6C5CE7" stroke-width="1.5" fill="none"/></svg>
+</div>
+<div>
+<h3>Седация</h3>
+<p>Инхалационна седация с райски газ (N2O) за тревожни деца. Безопасна, контролирана и одобрена за педиатрична употреба.</p>
+<span class="tag tag-purple">от 3 г.</span>
+</div>
+</div>
+<div class="svc-card reveal">
+<div class="icon-wrap" style="background:#dff9f8">
+<svg viewBox="0 0 40 40" fill="none"><path d="M20 8 l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" fill="#00CEC9"/><path d="M10 30 h20" stroke="#00CEC9" stroke-width="2" stroke-linecap="round"/><path d="M14 34 h12" stroke="#00CEC9" stroke-width="1.5" stroke-linecap="round"/></svg>
+</div>
+<div>
+<h3>Спешна помощ</h3>
+<p>Счупен зъб, силна болка или травма? Приемаме спешни случаи всеки работен ден. Обадете се веднага на 02 987 6543.</p>
+<span class="tag tag-turquoise">0-18 г.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,50 C480,0 960,80 1440,30 L1440,80 L0,80Z" fill="#6C5CE7"/></svg>
+</div>
+
+<!-- AGE GUIDE -->
+<section class="age-guide reveal">
+<div class="container">
+<div class="section-title">
+<h2>Грижа по възрасти</h2>
+<p>Всяка възраст има своите нужди. Ето какво препоръчваме.</p>
+</div>
+<div class="age-grid">
+<div class="age-card reveal">
+<div class="age-range">0-3</div>
+<div class="age-label">Бебета и малки деца</div>
+<ul>
+<li>Първи преглед до 1 г.</li>
+<li>Съвети за хранене</li>
+<li>Флуорна профилактика</li>
+<li>Наблюдение на растежа</li>
+</ul>
+</div>
+<div class="age-card reveal">
+<div class="age-range">3-6</div>
+<div class="age-label">Предучилищна възраст</div>
+<ul>
+<li>Обучение за четкане</li>
+<li>Профилактични прегледи</li>
+<li>Лечение на млечни зъби</li>
+<li>Ранна ортодонтска оценка</li>
+</ul>
+</div>
+<div class="age-card reveal">
+<div class="age-range">6-12</div>
+<div class="age-label">Училищна възраст</div>
+<ul>
+<li>Силанти на постоянни зъби</li>
+<li>Ортодонтско лечение</li>
+<li>Спортни шини</li>
+<li>Композитни пломби</li>
+</ul>
+</div>
+<div class="age-card reveal">
+<div class="age-range">12-18</div>
+<div class="age-label">Тийнейджъри</div>
+<ul>
+<li>Брекети и елайнери</li>
+<li>Избелване (от 16 г.)</li>
+<li>Зъби на мъдростта</li>
+<li>Естетична стоматология</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,20 C360,80 1080,10 1440,50 L1440,80 L0,80Z" fill="#f8f7ff"/></svg>
+</div>
+
+<!-- FAQ -->
+<section class="faq reveal">
+<div class="container">
+<div class="section-title">
+<h2>Често задавани въпроси</h2>
+<p>Отговори на най-честите притеснения на родителите.</p>
+</div>
+<details class="faq-item reveal">
+<summary>На колко години трябва да заведа детето за първи път?</summary>
+<div class="answer">Препоръчваме първото посещение да бъде до навършване на 1 година или в рамките на 6 месеца след поникването на първия зъб. Ранните прегледи помагат за превенция и изграждане на доверие.</div>
+</details>
+<details class="faq-item reveal">
+<summary>Безопасна ли е седацията за деца?</summary>
+<div class="answer">Да, инхалационната седация с азотен оксид (райски газ) е изключително безопасна и се използва в детската стоматология от десетилетия. Детето остава будно и контактно, но значително по-спокойно. Ефектът преминава за минути след спирането.</div>
+</details>
+<details class="faq-item reveal">
+<summary>Трябва ли да се лекуват млечните зъби?</summary>
+<div class="answer">Абсолютно! Нелекуваният кариес на млечен зъб може да засегне зародиша на постоянния зъб отдолу, да причини болка и инфекция. Млечните зъби са важни за дъвченето, говора и правилното подреждане на постоянните зъби.</div>
+</details>
+<details class="faq-item reveal">
+<summary>Колко често трябва да идваме на преглед?</summary>
+<div class="answer">Препоръчваме профилактичен преглед на всеки 6 месеца. При деца с повишен риск от кариес (напр. ортодонтски апарати, специални нужди) може да е необходимо по-често &mdash; на всеки 3-4 месеца.</div>
+</details>
+<details class="faq-item reveal">
+<summary>Какво да правя при счупен зъб или травма?</summary>
+<div class="answer">Запазете спокойствие. Ако зъбът е избит, поставете го в мляко или слюнка и елате веднага. При счупване &mdash; съберете фрагментите. Обадете ни се на 02 987 6543 за спешен час. Времето е решаващо!</div>
+</details>
+<details class="faq-item reveal">
+<summary>Покрива ли НЗОК детски дентални услуги?</summary>
+<div class="answer">Да, НЗОК покрива определени профилактични и лечебни процедури за деца до 18 г. Вижте нашата страница "Ценоразпис" за подробности или се обадете за консултация.</div>
+</details>
+</div>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div>
+<div class="footer-logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#a29bfe"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#c4b5fd"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#c4b5fd"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</div>
+<p>Детска дентална клиника в София, създадена с любов към малките усмивки.</p>
+</div>
+<div>
+<h4>Навигация</h4>
+<a href="index.html">Начало</a><br>
+<a href="about.html">За нас</a><br>
+<a href="services.html">Услуги</a><br>
+<a href="prices.html">Ценоразпис</a><br>
+<a href="contact.html">Контакти</a>
+</div>
+<div>
+<h4>Контакти</h4>
+<p>бул. Витоша 120, София 1000</p>
+<p>тел: 02 987 6543</p>
+<p>info@zablandia.bg</p>
+</div>
+<div>
+<h4>Работно време</h4>
+<p>Пон - Пет: 09:00 - 19:00</p>
+<p>Събота: 09:00 - 14:00</p>
+<p>Неделя: Затворено</p>
+</div>
+</div>
+<div class="footer-bottom">&copy; 2026 Зъбландия. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active')}})},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

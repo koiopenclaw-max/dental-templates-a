@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За нас | Дентал Хармония</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1B4D3E;--cream:#F5F0EB;--bronze:#C4956A;--dark:#1a1a1a;--light:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Libre Baskerville',serif;font-weight:700}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(255,255,255,.97);box-shadow:0 2px 30px rgba(0,0,0,.08)}
+.nav-logo{font-family:'Libre Baskerville',serif;font-size:1.35rem;color:var(--light);font-weight:700;transition:color .4s}
+nav.scrolled .nav-logo{color:var(--green)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.85);font-size:.9rem;font-weight:500;letter-spacing:.3px;transition:color .4s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--bronze);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+nav.scrolled .nav-links a{color:var(--dark)}
+.nav-cta{background:var(--bronze)!important;color:var(--light)!important;padding:10px 24px;border-radius:50px;font-weight:600;transition:transform .3s,box-shadow .3s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(196,149,106,.4)}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{width:24px;height:2px;background:var(--light);transition:background .4s}
+nav.scrolled .hamburger span{background:var(--dark)}
+
+/* PAGE HERO */
+.page-hero{position:relative;height:55vh;min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80') center/cover no-repeat}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,77,62,.6),rgba(27,77,62,.8))}
+.page-hero-content{position:relative;z-index:2;text-align:center;padding:0 24px}
+.page-hero-content .section-label{color:var(--bronze);font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
+.page-hero-content h1{font-size:clamp(2rem,4.5vw,3.5rem);color:var(--light);margin-bottom:16px}
+.page-hero-content p{color:rgba(255,255,255,.75);font-size:1.1rem;max-width:540px;margin:0 auto;line-height:1.7}
+
+/* STORY */
+.story{padding:120px 5%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-img{border-radius:24px;overflow:hidden;position:relative}
+.story-img img{width:100%;height:480px;object-fit:cover;display:block}
+.story-img-accent{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;background:var(--bronze);border-radius:20px;display:flex;align-items:center;justify-content:center;color:var(--light);font-family:'Libre Baskerville',serif;font-size:1.6rem;font-weight:700;line-height:1.2;text-align:center}
+.story-text .section-label{font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:var(--bronze);margin-bottom:12px}
+.story-text h2{font-size:clamp(1.6rem,3vw,2.4rem);color:var(--green);margin-bottom:24px;line-height:1.25}
+.story-text p{color:#555;font-size:1rem;line-height:1.8;margin-bottom:16px}
+.story-text blockquote{border-left:3px solid var(--bronze);padding-left:20px;font-family:'Libre Baskerville',serif;font-style:italic;color:var(--green);font-size:1.05rem;line-height:1.6;margin-top:24px}
+
+/* TEAM */
+.team{padding:120px 5%;background:var(--light)}
+.team-header{text-align:center;max-width:600px;margin:0 auto 60px}
+.section-label{font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:var(--bronze);margin-bottom:12px}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--green);margin-bottom:16px;line-height:1.2}
+.section-desc{color:#666;font-size:1.05rem;line-height:1.7}
+.team-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.team-card{text-align:center}
+.team-photo{width:160px;height:160px;border-radius:50%;margin:0 auto 20px;overflow:hidden;border:4px solid var(--cream);box-shadow:0 8px 30px rgba(27,77,62,.1)}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.team-card h3{font-size:1.05rem;color:var(--green);margin-bottom:4px}
+.team-card .team-spec{color:var(--bronze);font-size:.85rem;font-weight:500;margin-bottom:8px}
+.team-card p{color:#888;font-size:.85rem;line-height:1.5}
+
+/* PHILOSOPHY */
+.philosophy{padding:120px 5%;background:var(--green)}
+.philosophy-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.phil-card{text-align:center;padding:40px 28px}
+.phil-icon{width:64px;height:64px;border:2px solid var(--bronze);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.phil-icon svg{width:28px;height:28px;fill:var(--bronze)}
+.phil-card h3{color:var(--light);font-size:1.15rem;margin-bottom:12px}
+.phil-card p{color:rgba(255,255,255,.65);font-size:.92rem;line-height:1.7}
+
+/* EQUIPMENT */
+.equipment{padding:120px 5%}
+.equip-inner{max-width:1100px;margin:0 auto}
+.equip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px}
+.equip-card{background:var(--light);border-radius:20px;padding:36px;border:1px solid rgba(27,77,62,.06)}
+.equip-card h3{color:var(--green);font-size:1.05rem;margin-bottom:8px}
+.equip-card p{color:#777;font-size:.9rem;line-height:1.65}
+
+/* CERTS */
+.certs{padding:100px 5%;background:var(--light);text-align:center}
+.certs-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin-top:48px;max-width:900px;margin-left:auto;margin-right:auto}
+.cert-item{background:var(--cream);padding:28px 36px;border-radius:16px;min-width:180px}
+.cert-item h4{color:var(--green);font-size:.95rem;margin-bottom:4px}
+.cert-item p{color:#888;font-size:.82rem}
+
+footer{background:var(--green);padding:80px 5% 40px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.footer-brand h3{font-size:1.4rem;color:var(--light);margin-bottom:16px}
+.footer-brand p{color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.7;max-width:280px}
+.footer-col h4{color:var(--bronze);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.footer-col a{display:block;color:rgba(255,255,255,.6);font-size:.9rem;margin-bottom:12px;transition:color .3s}
+.footer-col a:hover{color:var(--light)}
+.footer-bottom{max-width:1200px;margin:48px auto 0;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{color:rgba(255,255,255,.4);font-size:.82rem}
+
+.sticky-btn{position:fixed;bottom:32px;right:32px;z-index:999;background:var(--bronze);color:var(--light);padding:16px 28px;border-radius:50px;font-weight:600;font-size:.9rem;box-shadow:0 8px 30px rgba(196,149,106,.4);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s;cursor:pointer}
+.sticky-btn.visible{opacity:1;transform:translateY(0)}
+.sticky-btn:hover{transform:translateY(-3px)}
+.sticky-btn svg{width:18px;height:18px;fill:var(--light)}
+
+@media(max-width:900px){
+  .story{grid-template-columns:1fr;gap:40px}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .philosophy-inner,.equip-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .nav-links{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--green);flex-direction:column;padding:100px 40px;transition:right .4s}
+  .nav-links.open{right:0}
+  .nav-links a{color:var(--light)!important;font-size:1.1rem}
+  .hamburger{display:flex}
+  .team-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Дентал Хармония</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Начало</a>
+    <a href="about.html">За нас</a>
+    <a href="services.html">Услуги</a>
+    <a href="prices.html">Ценоразпис</a>
+    <a href="contact.html" class="nav-cta">Запази час</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label">Дентал Хармония</div>
+    <h1>За нашата клиника</h1>
+    <p>Повече от 15 години създаваме усмивки в атмосфера на спокойствие, доверие и професионализъм.</p>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-img reveal">
+    <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=800&q=80" alt="Клиника Дентал Хармония">
+    <div class="story-img-accent">15+<br><small style="font-size:.55em;font-weight:400">години</small></div>
+  </div>
+  <div class="story-text">
+    <div class="section-label reveal">Нашата история</div>
+    <h2 class="reveal">Създадена от страст към перфектната усмивка</h2>
+    <p class="reveal">Дентал Хармония е основана през 2009 г. с визията да създаде дентална клиника, различна от всичко познато. Нашият основател, д-р Александър Димитров, вярва, че посещението при зъболекар може да бъде приятно преживяване.</p>
+    <p class="reveal">Днес нашият екип от 8 специалисти работи в модерно пространство, проектирано да намали стреса и да внесе спокойствие. Аромати, музика, мека светлина — всеки детайл е обмислен.</p>
+    <blockquote class="reveal">&laquo;Вярваме, че красивата усмивка започва с доверие. Затова първо изграждаме отношение, после лекуваме.&raquo;</blockquote>
+  </div>
+</section>
+
+<section class="team">
+  <div class="team-header">
+    <div class="section-label reveal">Екип</div>
+    <h2 class="section-title reveal">Запознайте се с нашите специалисти</h2>
+    <p class="section-desc reveal">Всеки от нашите лекари е избран не само заради уменията си, но и заради човешкото си отношение.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&q=80" alt="Д-р Димитров"></div>
+      <h3>Д-р Александър Димитров</h3>
+      <div class="team-spec">Имплантология, Основател</div>
+      <p>Над 20 години опит. Специализация в Германия.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&q=80" alt="Д-р Иванова"></div>
+      <h3>Д-р Виктория Иванова</h3>
+      <div class="team-spec">Ортодонтия</div>
+      <p>Сертифициран Invisalign специалист. Над 2000 успешни случая.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&q=80" alt="Д-р Георгиев"></div>
+      <h3>Д-р Николай Георгиев</h3>
+      <div class="team-spec">Протезиране</div>
+      <p>Експерт по естетични коронки и фасети. Обучение в Швейцария.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=300&q=80" alt="Д-р Тодорова"></div>
+      <h3>Д-р Елена Тодорова</h3>
+      <div class="team-spec">Детска стоматология</div>
+      <p>Специалист по работа с деца. Деликатен и игрив подход.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300&q=80" alt="Д-р Стоянов"></div>
+      <h3>Д-р Мартин Стоянов</h3>
+      <div class="team-spec">Ендодонтия</div>
+      <p>Микроскопско лечение на коренови канали с над 98% успеваемост.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=300&q=80" alt="Д-р Петрова"></div>
+      <h3>Д-р Ана Петрова</h3>
+      <div class="team-spec">Естетична стоматология</div>
+      <p>Дизайнер на усмивки. Артистичен подход към денталната естетика.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=300&q=80" alt="Д-р Колев"></div>
+      <h3>Д-р Димитър Колев</h3>
+      <div class="team-spec">Орална хирургия</div>
+      <p>Хирург с над 15 години практика. Специализация в Австрия.</p>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=300&q=80" alt="Д-р Маринова"></div>
+      <h3>Д-р Силвия Маринова</h3>
+      <div class="team-spec">Пародонтология</div>
+      <p>Грижа за здрави венци. Лазерна терапия и регенерация.</p>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy">
+  <div style="text-align:center;max-width:600px;margin:0 auto 60px">
+    <div class="section-label reveal" style="color:var(--bronze)">Философия</div>
+    <h2 class="section-title reveal" style="color:var(--light)">Три стълба на нашата грижа</h2>
+  </div>
+  <div class="philosophy-inner">
+    <div class="phil-card reveal">
+      <div class="phil-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <h3>Комфорт</h3>
+      <p>Проектирахме всяко кътче с мисъл за вашето спокойствие. Ароматерапия, мека музика и топла атмосфера ви посрещат от вратата.</p>
+    </div>
+    <div class="phil-card reveal">
+      <div class="phil-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Прецизност</h3>
+      <p>Използваме само най-модерните технологии — 3D скенери, микроскопи и дигитално планиране за безупречни резултати.</p>
+    </div>
+    <div class="phil-card reveal">
+      <div class="phil-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h3>Грижа</h3>
+      <p>Отнасяме се към всеки пациент като към семейство. Изслушваме, обясняваме и заедно избираме най-добрия път.</p>
+    </div>
+  </div>
+</section>
+
+<section class="equipment">
+  <div class="equip-inner">
+    <div style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label reveal">Технологии</div>
+      <h2 class="section-title reveal">Модерно оборудване</h2>
+      <p class="section-desc reveal" style="margin:16px auto 0">Инвестираме постоянно в най-новите технологии, за да осигурим прецизност и комфорт.</p>
+    </div>
+    <div class="equip-grid">
+      <div class="equip-card reveal">
+        <h3>3D CBCT скенер</h3>
+        <p>Тримерна диагностика за точно планиране на импланти и хирургични процедури с минимално лъчение.</p>
+      </div>
+      <div class="equip-card reveal">
+        <h3>Интраорален скенер iTero</h3>
+        <p>Дигитални отпечатъци без неприятни материали. По-бързо, по-точно, по-комфортно.</p>
+      </div>
+      <div class="equip-card reveal">
+        <h3>Дентален микроскоп</h3>
+        <p>25-кратно увеличение за прецизно ендодонтско лечение и микрохирургия.</p>
+      </div>
+      <div class="equip-card reveal">
+        <h3>Лазерна система</h3>
+        <p>Безболезнено лечение на меки тъкани, пародонтология и хирургия с диоден лазер.</p>
+      </div>
+      <div class="equip-card reveal">
+        <h3>CAD/CAM система</h3>
+        <p>Изработка на коронки и фасети в клиниката за 1 посещение. Перфектна естетика и прилягане.</p>
+      </div>
+      <div class="equip-card reveal">
+        <h3>Безболезнена анестезия</h3>
+        <p>Компютърно контролирана анестезия STA за абсолютно безболезнено изживяване.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certs">
+  <div class="section-label reveal">Признание</div>
+  <h2 class="section-title reveal">Сертификати и награди</h2>
+  <div class="certs-grid">
+    <div class="cert-item reveal"><h4>ISO 9001:2015</h4><p>Система за управление на качеството</p></div>
+    <div class="cert-item reveal"><h4>Straumann Partner</h4><p>Сертифициран партньор за импланти</p></div>
+    <div class="cert-item reveal"><h4>Invisalign Gold</h4><p>Златен доставчик на Invisalign</p></div>
+    <div class="cert-item reveal"><h4>Best Clinic 2024</h4><p>Награда за дентална клиника на годината</p></div>
+    <div class="cert-item reveal"><h4>Nobel Biocare</h4><p>Сертифициран имплантологичен център</p></div>
+  </div>
+</section>
+
+<a href="contact.html" class="sticky-btn" id="stickyBtn">
+  <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5v-5z"/></svg>
+  Запази час
+</a>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>Дентал Хармония</h3><p>Вашата спа дентална клиника в сърцето на София. Създаваме усмивки в атмосфера на спокойствие и комфорт.</p></div>
+    <div class="footer-col"><h4>Навигация</h4><a href="index.html">Начало</a><a href="about.html">За нас</a><a href="services.html">Услуги</a><a href="prices.html">Ценоразпис</a><a href="contact.html">Контакти</a></div>
+    <div class="footer-col"><h4>Услуги</h4><a href="services.html">Имплантология</a><a href="services.html">Ортодонтия</a><a href="services.html">Избелване</a><a href="services.html">Протезиране</a><a href="services.html">Естетична стоматология</a></div>
+    <div class="footer-col"><h4>Контакти</h4><a href="tel:+35924123456">+359 2 412 34 56</a><a href="mailto:info@dentalharmony.bg">info@dentalharmony.bg</a><a>бул. Витоша 89, София 1000</a><a>Пон-Пет: 08:00 - 20:00</a><a>Съб: 09:00 - 15:00</a></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Дентал Хармония. Всички права запазени.</p><p>Създадено с грижа за вашата усмивка</p></div>
+</footer>
+
+<script>
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>80)});
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open')});
+const revealEls=document.querySelectorAll('.reveal');
+const revealObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');revealObs.unobserve(e.target)}})},{threshold:.15});
+revealEls.forEach(el=>revealObs.observe(el));
+const stickyBtn=document.getElementById('stickyBtn');
+window.addEventListener('scroll',()=>{stickyBtn.classList.toggle('visible',window.scrollY>400)});
+</script>
+</body>
+</html>

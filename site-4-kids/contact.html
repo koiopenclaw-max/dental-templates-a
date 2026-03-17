@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакти - Зъбландия | Детска дентална клиника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#6C5CE7;--turquoise:#00CEC9;--yellow:#FFEAA7;--white:#fff;--dark:#2d3436;--light-purple:#a29bfe;--bg:#f8f7ff}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',sans-serif;color:var(--dark);background:var(--bg);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(108,92,231,.1);padding:0 5%}
+nav .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.5rem;color:var(--purple)}
+nav .logo svg{width:40px;height:40px}
+nav ul{display:flex;list-style:none;gap:28px}
+nav ul a{font-weight:600;font-size:.95rem;color:var(--dark);transition:color .3s}
+nav ul a:hover,nav ul a.active{color:var(--purple)}
+nav .cta-btn{background:var(--purple);color:#fff;padding:10px 24px;border-radius:50px;font-weight:700;font-size:.9rem;transition:transform .3s,box-shadow .3s}
+nav .cta-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(108,92,231,.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:25px;height:3px;background:var(--purple);border-radius:3px}
+.page-header{padding:140px 5% 80px;text-align:center;background:linear-gradient(135deg,#f8f7ff 0%,#e8e4ff 50%,#dff9f8 100%);position:relative}
+.page-header::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:80px;background:var(--white);clip-path:ellipse(55% 100% at 50% 100%)}
+.page-header h1{font-size:2.8rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.page-header p{font-size:1.1rem;color:#636e72;max-width:520px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:2.2rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.section-title p{font-size:1.05rem;color:#636e72;max-width:550px;margin:0 auto}
+.blob-divider{width:100%;overflow:hidden;line-height:0}
+.blob-divider svg{width:100%;height:auto;display:block}
+/* FORM SECTION */
+.contact-section{padding:80px 5%;background:var(--white)}
+.contact-section .container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:start}
+.form-card{background:var(--bg);border-radius:24px;padding:40px;box-shadow:0 4px 30px rgba(108,92,231,.1)}
+.form-card h2{font-size:1.6rem;font-weight:700;color:var(--purple);margin-bottom:8px}
+.form-card .subtitle{font-size:.95rem;color:#636e72;margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--dark)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:2px solid #e0daf5;border-radius:14px;font-family:'Quicksand',sans-serif;font-size:.95rem;background:var(--white);transition:border-color .3s;outline:none;color:var(--dark)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--purple)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236C5CE7' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer}
+.btn-submit{width:100%;padding:16px;background:var(--purple);color:#fff;border:none;border-radius:50px;font-family:'Quicksand',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(108,92,231,.4)}
+/* CONTACT INFO */
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.info-card{display:flex;gap:16px;align-items:flex-start;background:var(--bg);border-radius:20px;padding:24px;transition:transform .3s}
+.info-card:hover{transform:translateY(-3px)}
+.info-card .icon-wrap{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-card .icon-wrap svg{width:28px;height:28px}
+.info-card h4{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:4px}
+.info-card p{font-size:.9rem;color:#636e72;line-height:1.6}
+.info-card a{color:var(--purple);font-weight:600}
+/* HOURS TABLE */
+.hours-table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:8px}
+.hours-table td{padding:8px 0;font-size:.9rem}
+.hours-table td:first-child{font-weight:600;color:var(--dark)}
+.hours-table td:last-child{text-align:right;color:var(--purple);font-weight:600}
+/* PREPARE */
+.prepare{padding:80px 5%;background:linear-gradient(135deg,var(--purple),#8577ed);color:#fff}
+.prepare .container{max-width:1000px;margin:0 auto}
+.prepare .section-title h2{color:#fff}
+.prepare .section-title p{color:rgba(255,255,255,.85)}
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tip-card{background:rgba(255,255,255,.12);backdrop-filter:blur(5px);border-radius:24px;padding:32px 24px;text-align:center;transition:transform .3s}
+.tip-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.18)}
+.tip-card svg{width:52px;height:52px;margin-bottom:14px}
+.tip-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.tip-card p{font-size:.88rem;opacity:.9;line-height:1.6}
+/* MAP */
+.map-section{padding:0;background:var(--bg)}
+.map-section iframe{width:100%;height:350px;border:none;display:block}
+/* FOOTER */
+footer{background:var(--purple);color:#fff;padding:50px 5% 24px}
+footer .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{font-weight:700;margin-bottom:16px;font-size:1rem}
+footer p,footer a{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.8}
+footer a:hover{color:var(--yellow)}
+footer .footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.6)}
+footer .footer-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;margin-bottom:12px}
+footer .footer-logo svg{width:32px;height:32px}
+@media(max-width:900px){
+.contact-section .container{grid-template-columns:1fr}
+.tips-grid{grid-template-columns:1fr}
+footer .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:var(--white);flex-direction:column;padding:20px;gap:16px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+nav ul.open{display:flex}
+.burger{display:flex}
+.page-header h1{font-size:2rem}
+.form-row{grid-template-columns:1fr}
+footer .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-inner">
+<a href="index.html" class="logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#6C5CE7"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#a29bfe"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#a29bfe"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</a>
+<ul id="navMenu">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="prices.html">Ценоразпис</a></li>
+<li><a href="contact.html" class="active">Контакти</a></li>
+</ul>
+<a href="contact.html" class="cta-btn">Запази час</a>
+<button class="burger" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="Меню">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<section class="page-header">
+<h1>Запазете час</h1>
+<p>Попълнете формата или ни се обадете. Ще потвърдим часа ви до 1 час в работно време.</p>
+</section>
+
+<!-- FORM + CONTACT INFO -->
+<section class="contact-section reveal">
+<div class="container">
+<div class="form-card reveal">
+<h2>Форма за записване</h2>
+<p class="subtitle">Попълнете данните и ще ви потвърдим по телефон или имейл.</p>
+<form onsubmit="event.preventDefault();alert('Благодарим! Ще се свържем с вас скоро.');">
+<div class="form-row">
+<div class="form-group">
+<label for="childName">Име на детето</label>
+<input type="text" id="childName" name="childName" placeholder="напр. Калоян Димитров" required>
+</div>
+<div class="form-group">
+<label for="childAge">Възраст на детето</label>
+<input type="text" id="childAge" name="childAge" placeholder="напр. 5 години">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="parentName">Име на родител</label>
+<input type="text" id="parentName" name="parentName" placeholder="напр. Мария Димитрова" required>
+</div>
+<div class="form-group">
+<label for="phone">Телефон</label>
+<input type="tel" id="phone" name="phone" placeholder="088 123 4567" required>
+</div>
+</div>
+<div class="form-group">
+<label for="email">Имейл</label>
+<input type="email" id="email" name="email" placeholder="maria@example.com">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="service">Услуга</label>
+<select id="service" name="service">
+<option value="">Изберете услуга</option>
+<option value="преглед">Първи преглед</option>
+<option value="профилактика">Профилактика и флуор</option>
+<option value="силанти">Силанти</option>
+<option value="лечение">Лечение на кариес</option>
+<option value="ортодонтия">Ортодонтия</option>
+<option value="хирургия">Детска хирургия</option>
+<option value="седация">Седация</option>
+<option value="спешна">Спешна помощ</option>
+<option value="друго">Друго</option>
+</select>
+</div>
+<div class="form-group">
+<label for="date">Предпочитана дата</label>
+<input type="date" id="date" name="date">
+</div>
+</div>
+<div class="form-group">
+<label for="notes">Бележки</label>
+<textarea id="notes" name="notes" placeholder="Споделете, ако детето има особени нужди, алергии или притеснения..."></textarea>
+</div>
+<button type="submit" class="btn-submit">Изпрати заявка</button>
+</form>
+</div>
+
+<div class="contact-info">
+<div class="info-card reveal">
+<div class="icon-wrap" style="background:#e8e4ff">
+<svg viewBox="0 0 28 28" fill="none"><path d="M14 4 C8 4 4 8 4 14 C4 20 8 24 14 24 C20 24 24 20 24 14 C24 8 20 4 14 4Z" fill="none" stroke="#6C5CE7" stroke-width="2"/><circle cx="14" cy="12" r="3" fill="#6C5CE7"/><path d="M8 22 C8 18 10 16 14 16 C18 16 20 18 20 22" stroke="#6C5CE7" stroke-width="2" fill="none"/></svg>
+</div>
+<div>
+<h4>Адрес</h4>
+<p>бул. Витоша 120, ет. 2<br>София 1000, България</p>
+</div>
+</div>
+<div class="info-card reveal">
+<div class="icon-wrap" style="background:#dff9f8">
+<svg viewBox="0 0 28 28" fill="none"><path d="M6 10 C6 8 8 6 10 6 l2 0 2 4-2 3 c2 4 5 7 9 9 l3-2 4 2 v2 c0 2-2 4-4 4 C12 26 2 16 6 10Z" fill="none" stroke="#00CEC9" stroke-width="2"/></svg>
+</div>
+<div>
+<h4>Телефон</h4>
+<p><a href="tel:+35929876543">02 987 6543</a><br><a href="tel:+359888123456">0888 123 456</a></p>
+</div>
+</div>
+<div class="info-card reveal">
+<div class="icon-wrap" style="background:#fff8e0">
+<svg viewBox="0 0 28 28" fill="none"><rect x="4" y="7" width="20" height="14" rx="2" stroke="#f0c040" stroke-width="2" fill="none"/><path d="M4 9 l10 7 10-7" stroke="#f0c040" stroke-width="2" fill="none"/></svg>
+</div>
+<div>
+<h4>Имейл</h4>
+<p><a href="mailto:info@zablandia.bg">info@zablandia.bg</a></p>
+</div>
+</div>
+<div class="info-card reveal">
+<div class="icon-wrap" style="background:#e8e4ff">
+<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" stroke="#6C5CE7" stroke-width="2" fill="none"/><path d="M14 8 v6 l4 3" stroke="#6C5CE7" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<div>
+<h4>Работно време</h4>
+<table class="hours-table">
+<tr><td>Понеделник - Петък</td><td>09:00 - 19:00</td></tr>
+<tr><td>Събота</td><td>09:00 - 14:00</td></tr>
+<tr><td>Неделя</td><td>Затворено</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,50 C480,0 960,80 1440,30 L1440,80 L0,80Z" fill="#6C5CE7"/></svg>
+</div>
+
+<!-- PREPARE YOUR CHILD -->
+<section class="prepare reveal">
+<div class="container">
+<div class="section-title">
+<h2>Как да подготвите детето</h2>
+<p>Няколко прости стъпки за спокойно и приятно посещение.</p>
+</div>
+<div class="tips-grid">
+<div class="tip-card reveal">
+<svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" fill="rgba(255,255,255,.12)"/><path d="M18 18 h16 v4H18z M16 26 h20 v2H16z M16 32 h16 v2H16z" fill="#FFEAA7"/><rect x="14" y="12" width="24" height="26" rx="3" stroke="#FFEAA7" stroke-width="2" fill="none"/></svg>
+<h3>Разкажете история</h3>
+<p>Прочетете на детето книжка за зъболекар или измислете весела история за "зъбната фея". Избягвайте думи като "болка" или "игла".</p>
+</div>
+<div class="tip-card reveal">
+<svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" fill="rgba(255,255,255,.12)"/><circle cx="26" cy="22" r="8" stroke="#FFEAA7" stroke-width="2" fill="none"/><path d="M18 40 C18 33 21 29 26 29 C31 29 34 33 34 40" stroke="#FFEAA7" stroke-width="2" fill="none"/><path d="M22 22 Q26 26 30 22" stroke="#FFEAA7" stroke-width="1.5" fill="none"/></svg>
+<h3>Играйте на зъболекар</h3>
+<p>Преди посещението "прегледайте" плюшена играчка заедно. Така детето ще знае какво да очаква в кабинета.</p>
+</div>
+<div class="tip-card reveal">
+<svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" fill="rgba(255,255,255,.12)"/><path d="M26 14 l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="#FFEAA7"/></svg>
+<h3>Бъдете позитивни</h3>
+<p>Вашето спокойствие е заразително. Усмихнете се и кажете: "Ще отидем да преброям зъбките ти!" Обещайте награда за храброст.</p>
+</div>
+<div class="tip-card reveal">
+<svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" fill="rgba(255,255,255,.12)"/><circle cx="26" cy="26" r="10" stroke="#FFEAA7" stroke-width="2" fill="none"/><path d="M26 20 v6 l4 3" stroke="#FFEAA7" stroke-width="2" stroke-linecap="round"/></svg>
+<h3>Елате навреме</h3>
+<p>Пристигнете 10 минути по-рано, за да може детето да свикне с обстановката и да се поразгледа в чакалнята.</p>
+</div>
+<div class="tip-card reveal">
+<svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" fill="rgba(255,255,255,.12)"/><path d="M20 36 Q26 44 32 36 Q32 26 26 18 Q20 26 20 36Z" fill="none" stroke="#FFEAA7" stroke-width="2"/><path d="M26 24 v8" stroke="#FFEAA7" stroke-width="2" stroke-linecap="round"/></svg>
+<h3>Донесете любима играчка</h3>
+<p>Любимата играчка или одеялце дава на детето чувство за сигурност. Може да я "прегледаме" и нея!</p>
+</div>
+<div class="tip-card reveal">
+<svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" fill="rgba(255,255,255,.12)"/><rect x="16" y="16" width="20" height="20" rx="4" stroke="#FFEAA7" stroke-width="2" fill="none"/><path d="M22 26 l3 3 6-6" stroke="#FFEAA7" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+<h3>Без обещания</h3>
+<p>Не обещавайте, че "няма да боли". Вместо това кажете: "Докторът ще се погрижи зъбките ти да са здрави и силни."</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,20 C360,80 1080,10 1440,60 L1440,80 L0,80Z" fill="#f8f7ff"/></svg>
+</div>
+
+<!-- MAP -->
+<section class="map-section">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2932.8!2d23.3219!3d42.6908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDQxJzI3LjAiTiAyM8KwMTknMTguOCJF!5e0!3m2!1sbg!2sbg!4v1600000000000" allowfullscreen="" loading="lazy" title="Карта на Зъбландия"></iframe>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div>
+<div class="footer-logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#a29bfe"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#c4b5fd"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#c4b5fd"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</div>
+<p>Детска дентална клиника в София, създадена с любов към малките усмивки.</p>
+</div>
+<div>
+<h4>Навигация</h4>
+<a href="index.html">Начало</a><br>
+<a href="about.html">За нас</a><br>
+<a href="services.html">Услуги</a><br>
+<a href="prices.html">Ценоразпис</a><br>
+<a href="contact.html">Контакти</a>
+</div>
+<div>
+<h4>Контакти</h4>
+<p>бул. Витоша 120, София 1000</p>
+<p>тел: 02 987 6543</p>
+<p>info@zablandia.bg</p>
+</div>
+<div>
+<h4>Работно време</h4>
+<p>Пон - Пет: 09:00 - 19:00</p>
+<p>Събота: 09:00 - 14:00</p>
+<p>Неделя: Затворено</p>
+</div>
+</div>
+<div class="footer-bottom">&copy; 2026 Зъбландия. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active')}})},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

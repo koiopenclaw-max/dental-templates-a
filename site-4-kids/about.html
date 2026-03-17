@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За нас - Зъбландия | Детска дентална клиника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#6C5CE7;--turquoise:#00CEC9;--yellow:#FFEAA7;--white:#fff;--dark:#2d3436;--light-purple:#a29bfe;--bg:#f8f7ff}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',sans-serif;color:var(--dark);background:var(--bg);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(108,92,231,.1);padding:0 5%}
+nav .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.5rem;color:var(--purple)}
+nav .logo svg{width:40px;height:40px}
+nav ul{display:flex;list-style:none;gap:28px}
+nav ul a{font-weight:600;font-size:.95rem;color:var(--dark);transition:color .3s}
+nav ul a:hover,nav ul a.active{color:var(--purple)}
+nav .cta-btn{background:var(--purple);color:#fff;padding:10px 24px;border-radius:50px;font-weight:700;font-size:.9rem;transition:transform .3s,box-shadow .3s}
+nav .cta-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(108,92,231,.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:25px;height:3px;background:var(--purple);border-radius:3px}
+/* PAGE HEADER */
+.page-header{padding:140px 5% 80px;text-align:center;background:linear-gradient(135deg,#f8f7ff 0%,#e8e4ff 50%,#dff9f8 100%);position:relative}
+.page-header::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:80px;background:var(--white);clip-path:ellipse(55% 100% at 50% 100%)}
+.page-header h1{font-size:2.8rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.page-header p{font-size:1.1rem;color:#636e72;max-width:500px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:2.2rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.section-title p{font-size:1.05rem;color:#636e72;max-width:550px;margin:0 auto}
+.blob-divider{width:100%;overflow:hidden;line-height:0}
+.blob-divider svg{width:100%;height:auto;display:block}
+/* STORY */
+.story{padding:80px 5%;background:var(--white)}
+.story .container{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.story-img{border-radius:24px;overflow:hidden;position:relative}
+.story-img img{width:100%;height:350px;object-fit:cover;border-radius:24px}
+.story-img .badge{position:absolute;bottom:20px;right:20px;background:var(--purple);color:#fff;padding:12px 20px;border-radius:50px;font-weight:700;font-size:.9rem}
+.story-text h2{font-size:1.8rem;font-weight:700;color:var(--purple);margin-bottom:16px}
+.story-text p{font-size:1rem;color:#636e72;line-height:1.8;margin-bottom:14px}
+/* TEAM */
+.team{padding:80px 5%;background:var(--bg)}
+.team .container{max-width:1100px;margin:0 auto}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.team-card{text-align:center;background:var(--white);border-radius:24px;padding:36px 24px;box-shadow:0 4px 20px rgba(108,92,231,.08);transition:transform .3s}
+.team-card:hover{transform:translateY(-6px)}
+.team-card .avatar{width:120px;height:120px;border-radius:50%;overflow:hidden;margin:0 auto 20px;border:4px solid var(--yellow);position:relative}
+.team-card .avatar img{width:100%;height:100%;object-fit:cover}
+.team-card h3{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:4px}
+.team-card .role{color:var(--purple);font-weight:600;font-size:.9rem;margin-bottom:12px}
+.team-card p{font-size:.88rem;color:#636e72;line-height:1.6}
+/* APPROACH */
+.approach{padding:80px 5%;background:linear-gradient(135deg,var(--turquoise),#00b8b5);color:#fff;position:relative}
+.approach .container{max-width:1100px;margin:0 auto}
+.approach .section-title h2{color:#fff}
+.approach .section-title p{color:rgba(255,255,255,.85)}
+.approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.approach-card{background:rgba(255,255,255,.15);backdrop-filter:blur(5px);border-radius:24px;padding:36px 28px;text-align:center;transition:transform .3s}
+.approach-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.22)}
+.approach-card svg{width:56px;height:56px;margin-bottom:16px}
+.approach-card h3{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.approach-card p{font-size:.9rem;opacity:.9;line-height:1.6}
+/* TOUR */
+.tour{padding:80px 5%;background:var(--white)}
+.tour .container{max-width:1100px;margin:0 auto}
+.tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tour-item{border-radius:20px;overflow:hidden;position:relative;height:260px;transition:transform .3s}
+.tour-item:hover{transform:scale(1.03)}
+.tour-item img{width:100%;height:100%;object-fit:cover}
+.tour-item .overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(108,92,231,.85));color:#fff;font-weight:700;font-size:1rem}
+/* CERTS */
+.certs{padding:80px 5%;background:var(--bg)}
+.certs .container{max-width:900px;margin:0 auto}
+.cert-list{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cert-item{display:flex;align-items:center;gap:16px;background:var(--white);padding:24px;border-radius:16px;box-shadow:0 2px 12px rgba(108,92,231,.06)}
+.cert-item svg{width:44px;height:44px;flex-shrink:0}
+.cert-item h4{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:4px}
+.cert-item p{font-size:.85rem;color:#636e72}
+/* FOOTER */
+footer{background:var(--purple);color:#fff;padding:50px 5% 24px}
+footer .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{font-weight:700;margin-bottom:16px;font-size:1rem}
+footer p,footer a{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.8}
+footer a:hover{color:var(--yellow)}
+footer .footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.6)}
+footer .footer-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;margin-bottom:12px}
+footer .footer-logo svg{width:32px;height:32px}
+@media(max-width:900px){
+.story .container{grid-template-columns:1fr}
+.team-grid{grid-template-columns:1fr}
+.approach-grid{grid-template-columns:1fr}
+.tour-grid{grid-template-columns:repeat(2,1fr)}
+.cert-list{grid-template-columns:1fr}
+footer .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:var(--white);flex-direction:column;padding:20px;gap:16px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+nav ul.open{display:flex}
+.burger{display:flex}
+.page-header h1{font-size:2rem}
+.tour-grid{grid-template-columns:1fr}
+footer .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-inner">
+<a href="index.html" class="logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#6C5CE7"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#a29bfe"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#a29bfe"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</a>
+<ul id="navMenu">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html" class="active">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="prices.html">Ценоразпис</a></li>
+<li><a href="contact.html">Контакти</a></li>
+</ul>
+<a href="contact.html" class="cta-btn">Запази час</a>
+<button class="burger" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="Меню">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<section class="page-header">
+<h1>За нас</h1>
+<p>Историята на клиниката, която превръща страха от зъболекар в детско приключение.</p>
+</section>
+
+<!-- STORY -->
+<section class="story reveal">
+<div class="container">
+<div class="story-img">
+<img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=400&fit=crop" alt="Зъбландия клиника">
+<div class="badge">Oт 2018 г.</div>
+</div>
+<div class="story-text">
+<h2>Как се роди Зъбландия</h2>
+<p>Зъбландия беше създадена от д-р Ивелина Петрова през 2018 г. с ясна мисия: нито едно дете не трябва да изпитва страх от посещение при зъболекар.</p>
+<p>След 10 години работа в детски клиники в България и Германия, тя реши да изгради пространство, специално проектирано за деца &mdash; с цветни кабинети, приветлив персонал и технологии, съобразени с най-малките.</p>
+<p>Днес Зъбландия е дом за над 12 000 малки пациенти и техните семейства. Нашата философия е проста: разказваме, показваме и чак тогава действаме.</p>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,80 1080,0 1440,50 L1440,80 L0,80Z" fill="#f8f7ff"/></svg>
+</div>
+
+<!-- TEAM -->
+<section class="team reveal">
+<div class="container">
+<div class="section-title">
+<h2>Нашият екип</h2>
+<p>Педиатрични специалисти с усмивка, търпение и години опит с деца.</p>
+</div>
+<div class="team-grid">
+<div class="team-card reveal">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face" alt="Д-р Ивелина Петрова">
+</div>
+<h3>Д-р Ивелина Петрова</h3>
+<div class="role">Основател, детски зъболекар</div>
+<p>Специализация по детска дентална медицина в Мюнхен. 15 години опит. Обича да рисува заедно с малките пациенти.</p>
+</div>
+<div class="team-card reveal">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face" alt="Д-р Николай Георгиев">
+</div>
+<h3>Д-р Николай Георгиев</h3>
+<div class="role">Детски ортодонт</div>
+<p>Специалист по ранна ортодонтия. Завършил МУ-София с отличие. Познат е като "доктора с фокусите".</p>
+</div>
+<div class="team-card reveal">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&h=200&fit=crop&crop=face" alt="Д-р Десислава Тодорова">
+</div>
+<h3>Д-р Десислава Тодорова</h3>
+<div class="role">Детски зъболекар</div>
+<p>Магистър по детска дентална медицина. Специализирана в лечение под седация. Изключително търпелива.</p>
+</div>
+<div class="team-card reveal">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face" alt="Д-р Стефан Колев">
+</div>
+<h3>Д-р Стефан Колев</h3>
+<div class="role">Детски орален хирург</div>
+<p>Опит в детска хирургия и травматология. Специалист по екстракции и плътни зъби при деца.</p>
+</div>
+<div class="team-card reveal">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face" alt="Ралица Маринова">
+</div>
+<h3>Ралица Маринова</h3>
+<div class="role">Дентален хигиенист</div>
+<p>Специалист по детска профилактика. Учи децата на правилна техника за миене на зъби чрез игри.</p>
+</div>
+<div class="team-card reveal">
+<div class="avatar">
+<img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&h=200&fit=crop&crop=face" alt="Даниела Йорданова">
+</div>
+<h3>Даниела Йорданова</h3>
+<div class="role">Детски психолог</div>
+<p>Помага на деца с дентална тревожност. Разработва индивидуални програми за адаптация към кабинета.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach reveal">
+<div class="container">
+<div class="section-title">
+<h2>Нашият подход</h2>
+<p>Три стъпки, които правят всяко посещение безопасно и весело.</p>
+</div>
+<div class="approach-grid">
+<div class="approach-card reveal">
+<svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" fill="rgba(255,255,255,.15)"/><path d="M20 20 h16 v4H20z M18 28 h20 v2H18z M18 34 h16 v2H18z" fill="#FFEAA7"/><rect x="16" y="14" width="24" height="28" rx="3" stroke="#FFEAA7" stroke-width="2" fill="none"/></svg>
+<h3>Разказваме</h3>
+<p>Обясняваме на детето какво ще правим с прости думи и истории. Без изненади, без стрес.</p>
+</div>
+<div class="approach-card reveal">
+<svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" fill="rgba(255,255,255,.15)"/><circle cx="28" cy="24" r="10" stroke="#FFEAA7" stroke-width="2" fill="none"/><circle cx="28" cy="24" r="4" fill="#FFEAA7" opacity=".5"/><path d="M20 38 h16" stroke="#FFEAA7" stroke-width="2" stroke-linecap="round"/><path d="M22 42 h12" stroke="#FFEAA7" stroke-width="1.5" stroke-linecap="round"/></svg>
+<h3>Показваме</h3>
+<p>Демонстрираме на играчка или модел. Детето вижда и пипа инструментите преди да започнем.</p>
+</div>
+<div class="approach-card reveal">
+<svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" fill="rgba(255,255,255,.15)"/><path d="M28 16 l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="#FFEAA7"/></svg>
+<h3>Действаме</h3>
+<p>Едва когато детето е готово, започваме лечението. Контролът е в ръцете на малкия пациент.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,50 C480,0 960,80 1440,30 L1440,80 L0,80Z" fill="#fff"/></svg>
+</div>
+
+<!-- TOUR -->
+<section class="tour reveal">
+<div class="container">
+<div class="section-title">
+<h2>Разгледайте клиниката</h2>
+<p>Пространства, създадени за да вдъхват радост и спокойствие.</p>
+</div>
+<div class="tour-grid">
+<div class="tour-item reveal">
+<img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=500&h=350&fit=crop" alt="Чакалня">
+<div class="overlay">Цветна чакалня с играчки</div>
+</div>
+<div class="tour-item reveal">
+<img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=500&h=350&fit=crop" alt="Кабинет">
+<div class="overlay">Модерни детски кабинети</div>
+</div>
+<div class="tour-item reveal">
+<img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=500&h=350&fit=crop" alt="Игрова зона">
+<div class="overlay">Игрова зона за малки и големи</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,20 C360,80 1080,10 1440,60 L1440,80 L0,80Z" fill="#f8f7ff"/></svg>
+</div>
+
+<!-- CERTIFICATIONS -->
+<section class="certs reveal">
+<div class="container">
+<div class="section-title">
+<h2>Сертификати и членства</h2>
+<p>Гаранция за качество и съответствие с най-високите стандарти.</p>
+</div>
+<div class="cert-list">
+<div class="cert-item reveal">
+<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" fill="#e8e4ff"/><path d="M22 10 l2.5 7h7.5l-6 4.5 2.3 7.2L22 24l-6.3 4.7 2.3-7.2-6-4.5h7.5z" fill="#6C5CE7"/></svg>
+<div><h4>Българска асоциация по детска дентална медицина</h4><p>Пълноправен член от 2018 г.</p></div>
+</div>
+<div class="cert-item reveal">
+<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" fill="#dff9f8"/><path d="M14 22 l5 5 11-11" stroke="#00CEC9" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+<div><h4>ISO 9001:2015</h4><p>Сертифицирана система за управление на качеството.</p></div>
+</div>
+<div class="cert-item reveal">
+<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" fill="#fff8e0"/><path d="M22 12 v10 l6 4" stroke="#f0c040" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="22" r="12" stroke="#f0c040" stroke-width="2" fill="none"/></svg>
+<div><h4>European Academy of Paediatric Dentistry</h4><p>Международно признат стандарт за детска стоматология.</p></div>
+</div>
+<div class="cert-item reveal">
+<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" fill="#e8e4ff"/><path d="M16 16 h12 v16 l-6-4-6 4z" fill="none" stroke="#6C5CE7" stroke-width="2"/></svg>
+<div><h4>Медицински университет &mdash; София</h4><p>Всички лекари са завършили акредитирани програми по дентална медицина.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div>
+<div class="footer-logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#a29bfe"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#c4b5fd"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#c4b5fd"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</div>
+<p>Детска дентална клиника в София, създадена с любов към малките усмивки.</p>
+</div>
+<div>
+<h4>Навигация</h4>
+<a href="index.html">Начало</a><br>
+<a href="about.html">За нас</a><br>
+<a href="services.html">Услуги</a><br>
+<a href="prices.html">Ценоразпис</a><br>
+<a href="contact.html">Контакти</a>
+</div>
+<div>
+<h4>Контакти</h4>
+<p>бул. Витоша 120, София 1000</p>
+<p>тел: 02 987 6543</p>
+<p>info@zablandia.bg</p>
+</div>
+<div>
+<h4>Работно време</h4>
+<p>Пон - Пет: 09:00 - 19:00</p>
+<p>Събота: 09:00 - 14:00</p>
+<p>Неделя: Затворено</p>
+</div>
+</div>
+<div class="footer-bottom">&copy; 2026 Зъбландия. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active')}})},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

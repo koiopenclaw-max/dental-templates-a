@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ценоразпис | Аурум Дентал Студио</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0D0D0D;--ivory:#F8F4F0;--gold:#B8860B;--gold-light:#D4A843;--gold-dark:#8B6914}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--black);color:var(--ivory);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.5rem 4%;display:flex;justify-content:space-between;align-items:center;background:rgba(13,13,13,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,134,11,.15)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);letter-spacing:2px}
+.nav-logo span{color:var(--ivory);font-weight:300}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ivory);opacity:.7;transition:all .3s;position:relative}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.6rem 1.8rem;border:1px solid var(--gold);color:var(--gold);font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+.menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.menu-toggle span{width:24px;height:1.5px;background:var(--gold);transition:.3s}
+.section{padding:8rem 4%}
+.section-label{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1.5rem;font-weight:400;line-height:1.2}
+.gold-line{width:60px;height:1px;background:var(--gold);margin-bottom:2rem}
+.btn-gold{display:inline-block;padding:1rem 3rem;background:var(--gold);color:var(--black);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;transition:all .4s}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 10px 40px rgba(184,134,11,.3)}
+
+/* PAGE HERO */
+.page-hero{height:50vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.page-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1600&q=80') center/cover;opacity:.15;filter:brightness(.4)}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.5),rgba(13,13,13,.95))}
+.page-hero-content{position:relative;z-index:1}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);color:var(--gold);font-weight:400;margin-bottom:1rem}
+.page-hero p{color:rgba(248,244,240,.5);font-size:1.1rem;font-weight:300;max-width:600px;margin:0 auto}
+
+/* PRICE INTRO */
+.price-intro{text-align:center;max-width:700px;margin:0 auto 4rem}
+.price-intro p{color:rgba(248,244,240,.5);line-height:1.8;font-weight:300}
+
+/* PRICE CATEGORIES */
+.price-category{max-width:900px;margin:0 auto 5rem}
+.cat-header{display:flex;align-items:center;gap:2rem;margin-bottom:2.5rem}
+.cat-header svg{width:36px;height:36px;color:var(--gold);flex-shrink:0}
+.cat-header h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400}
+.cat-divider{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;border-bottom:1px solid rgba(184,134,11,.08);transition:all .3s}
+.price-row:hover{padding-left:.5rem;border-bottom-color:rgba(184,134,11,.25)}
+.price-name{font-size:.95rem;color:var(--ivory);font-weight:400}
+.price-desc{font-size:.8rem;color:rgba(248,244,240,.35);font-weight:300;margin-top:.2rem}
+.price-value{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);white-space:nowrap;text-align:right}
+.price-note{font-size:.7rem;color:rgba(248,244,240,.35);display:block;margin-top:.15rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:300}
+
+/* PREMIUM PACKAGE */
+.premium-pkg{max-width:900px;margin:0 auto 5rem;padding:3rem;border:1px solid var(--gold);background:rgba(184,134,11,.03);position:relative}
+.premium-badge{position:absolute;top:-12px;left:3rem;background:var(--gold);color:var(--black);padding:.3rem 1.2rem;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.premium-pkg h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.8rem;font-weight:400}
+.premium-pkg p{color:rgba(248,244,240,.5);line-height:1.8;font-weight:300;margin-bottom:1.5rem}
+.premium-includes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:2rem}
+.premium-includes li{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:rgba(248,244,240,.65);font-weight:300}
+.premium-includes li svg{width:16px;height:16px;color:var(--gold);flex-shrink:0}
+.premium-price{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold)}
+.premium-price span{font-size:.9rem;color:rgba(248,244,240,.4);font-family:'Plus Jakarta Sans',sans-serif;font-weight:300}
+
+/* FINANCING */
+.financing{background:#080808;text-align:center}
+.fin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:900px;margin:3rem auto 0}
+.fin-card{padding:2rem;border:1px solid rgba(184,134,11,.1)}
+.fin-card svg{width:36px;height:36px;color:var(--gold);margin-bottom:1rem}
+.fin-card h3{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:.5rem;font-weight:400}
+.fin-card p{font-size:.85rem;color:rgba(248,244,240,.5);line-height:1.6;font-weight:300}
+
+/* DISCLAIMER */
+.disclaimer{max-width:700px;margin:3rem auto 0;text-align:center;padding:2rem;border:1px solid rgba(184,134,11,.08)}
+.disclaimer p{font-size:.8rem;color:rgba(248,244,240,.35);line-height:1.7;font-weight:300}
+
+/* CTA */
+.cta-section{text-align:center;padding:8rem 4%;background:linear-gradient(180deg,#080808,var(--black))}
+
+footer{border-top:1px solid rgba(184,134,11,.15);padding:4rem 4% 2rem;background:var(--black)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:1rem}
+.footer-desc{font-size:.85rem;color:rgba(248,244,240,.4);line-height:1.7;font-weight:300}
+.footer-heading{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.footer-links a,.footer-links li{font-size:.85rem;color:rgba(248,244,240,.5);font-weight:300}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(184,134,11,.1);font-size:.75rem;color:rgba(248,244,240,.3)}
+
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(13,13,13,.98);flex-direction:column;padding:2rem 4%;gap:1.5rem}
+  .nav-links.open{display:flex}
+  .nav-cta{display:none}
+  .menu-toggle{display:flex}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .fin-grid{grid-template-columns:1fr}
+  .premium-includes{grid-template-columns:1fr}
+  .price-row{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .price-value{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AURUM <span>DENTAL STUDIO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Начало</a></li>
+    <li><a href="about.html">За нас</a></li>
+    <li><a href="services.html">Услуги</a></li>
+    <li><a href="prices.html" class="active">Ценоразпис</a></li>
+    <li><a href="contact.html">Контакти</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Запази час</a>
+  <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label">Инвестиция в усмивката</div>
+    <h1><em>Ценоразпис</em></h1>
+    <p>Прозрачно ценообразуване за услуги от най-висок клас.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="price-intro reveal">
+    <div class="section-label">Нашите цени</div>
+    <div class="gold-line" style="margin:0 auto 2rem"></div>
+    <p>Цените отразяват използването на премиум материали, съвременни технологии и експертизата на нашия екип. Всяка процедура включва детайлна консултация и персонализиран план за лечение.</p>
+  </div>
+
+  <!-- COSMETIC -->
+  <div class="price-category reveal">
+    <div class="cat-header">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="16"/><path d="M18 22c0-3 2.5-6 6-6s6 3 6 6"/><path d="M18 28h12"/></svg>
+      <h2>Козметична дентална медицина</h2>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Порцеланова фасета (E.max)</div><div class="price-desc">Ултратънка керамична пластина, ръчно изработена</div></div>
+      <div class="price-value">890 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Порцеланова фасета (Emax Press Premium)</div><div class="price-desc">Премиум керамика с индивидуален цвят от майстор зъботехник</div></div>
+      <div class="price-value">1 190 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Композитен бондинг</div><div class="price-desc">Естетична корекция с директен композит</div></div>
+      <div class="price-value">280 — 450 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Професионално избелване Zoom</div><div class="price-desc">Клинична процедура с Zoom WhiteSpeed</div></div>
+      <div class="price-value">650 лв<span class="price-note">пълна процедура</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Домашно избелване</div><div class="price-desc">Индивидуални шини + професионален гел</div></div>
+      <div class="price-value">380 лв<span class="price-note">комплект</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Digital Smile Design</div><div class="price-desc">Дигитално планиране и визуализация на крайния резултат</div></div>
+      <div class="price-value">350 лв<span class="price-note">включено при лечение</span></div>
+    </div>
+  </div>
+
+  <!-- CROWNS -->
+  <div class="price-category reveal">
+    <div class="cat-header">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 20l6-10 8 6 8-6 6 10"/><rect x="10" y="20" width="28" height="16" rx="2"/></svg>
+      <h2>Корони & Мостове</h2>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Циркониева корона (монолитна)</div><div class="price-desc">Високоякостна циркониева керамика</div></div>
+      <div class="price-value">750 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Циркониева корона с керамична облицовка</div><div class="price-desc">Премиум естетика с ръчно нанесена керамика</div></div>
+      <div class="price-value">980 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">E.max корона</div><div class="price-desc">Стъклокерамична корона за фронтална зона</div></div>
+      <div class="price-value">850 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Временна корона (PMMA)</div><div class="price-desc">Естетична временна реставрация</div></div>
+      <div class="price-value">180 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+  </div>
+
+  <!-- IMPLANTS -->
+  <div class="price-category reveal">
+    <div class="cat-header">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="6" width="8" height="20" rx="4"/><path d="M22 26v16M26 26v16"/><path d="M16 34h16"/></svg>
+      <h2>Имплантология</h2>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Дентален имплант Straumann BLT</div><div class="price-desc">Швейцарски премиум имплант + хирургия</div></div>
+      <div class="price-value">1 890 лв<span class="price-note">за 1 имплант</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Дентален имплант Nobel Biocare</div><div class="price-desc">Шведски премиум имплант + хирургия</div></div>
+      <div class="price-value">1 990 лв<span class="price-note">за 1 имплант</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Абатмънт + корона върху имплант</div><div class="price-desc">Циркониев абатмънт и керамична корона</div></div>
+      <div class="price-value">1 250 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">All-on-4 (една челюст)</div><div class="price-desc">4 импланта + временна протеза + финална конструкция</div></div>
+      <div class="price-value">от 14 900 лв<span class="price-note">пълен пакет</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Костна аугментация</div><div class="price-desc">Костно наращаване с биоматериали</div></div>
+      <div class="price-value">от 650 лв<span class="price-note">в зависимост от обема</span></div>
+    </div>
+  </div>
+
+  <!-- ORTHODONTICS -->
+  <div class="price-category reveal">
+    <div class="cat-header">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 24c0-8 5-14 12-14s12 6 12 14-5 14-12 14-12-6-12-14"/><path d="M16 24h16"/></svg>
+      <h2>Ортодонтия</h2>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Invisalign Full</div><div class="price-desc">Пълно ортодонтско лечение с невидими шини</div></div>
+      <div class="price-value">от 5 500 лв<span class="price-note">пълен курс</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Invisalign Lite</div><div class="price-desc">Леки корекции до 14 шини</div></div>
+      <div class="price-value">3 200 лв<span class="price-note">пълен курс</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Ретейнер (фиксиран)</div><div class="price-desc">Постоянен ретейнер за задържане на резултата</div></div>
+      <div class="price-value">250 лв<span class="price-note">за 1 челюст</span></div>
+    </div>
+  </div>
+
+  <!-- PERIODONTICS -->
+  <div class="price-category reveal">
+    <div class="cat-header">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 34c4-4 8-6 10-6s6 2 10 6"/><path d="M14 24c4-4 8-6 10-6s6 2 10 6"/></svg>
+      <h2>Пародонтология & Десневи корекции</h2>
+      <div class="cat-divider"></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Лазерна десневи пластика</div><div class="price-desc">Корекция на венечна линия с диоден лазер</div></div>
+      <div class="price-value">от 350 лв<span class="price-note">за 1 зъб</span></div>
+    </div>
+    <div class="price-row">
+      <div><div class="price-name">Корекция на "дъснова усмивка"</div><div class="price-desc">Комплексна гингивектомия за хармонична усмивка</div></div>
+      <div class="price-value">от 1 200 лв<span class="price-note">пълна процедура</span></div>
+    </div>
+  </div>
+
+  <!-- PREMIUM PACKAGE -->
+  <div class="premium-pkg reveal">
+    <div class="premium-badge">Ексклузивен пакет</div>
+    <h3>Пълна трансформация на усмивката</h3>
+    <p>Нашият най-популярен пакет включва всичко необходимо за пълна промяна на усмивката — от дигитално планиране до финалния резултат.</p>
+    <ul class="premium-includes">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Digital Smile Design консултация</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Wax-up и Mock-up визуализация</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>10-12 порцеланови фасети</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Професионално избелване</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Десневи корекции (при нужда)</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>2 години безплатни контроли</li>
+    </ul>
+    <div class="premium-price">от 9 800 лв <span>/ пълен пакет</span></div>
+  </div>
+
+  <div class="disclaimer reveal">
+    <p>Всички цени са ориентировъчни и могат да варират в зависимост от сложността на случая. Окончателната цена се определя след консултация и преглед. Цените включват ДДС.</p>
+  </div>
+</section>
+
+<!-- FINANCING -->
+<section class="section financing reveal">
+  <div class="section-label">Финансиране</div>
+  <div class="gold-line" style="margin:0 auto 2rem"></div>
+  <div class="section-title" style="max-width:700px;margin:0 auto 1rem">Гъвкави възможности за <em>плащане</em></div>
+  <p style="color:rgba(248,244,240,.5);max-width:600px;margin:0 auto;line-height:1.8;font-weight:300">Предлагаме различни варианти за финансиране, за да направим мечтаната усмивка достъпна.</p>
+  <div class="fin-grid">
+    <div class="fin-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="14" width="36" height="24" rx="3"/><path d="M6 22h36"/></svg>
+      <h3>Разсрочено плащане</h3>
+      <p>Безлихвено разсрочване до 12 месеца за процедури над 2000 лв.</p>
+    </div>
+    <div class="fin-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="16"/><path d="M24 16v8l6 6"/></svg>
+      <h3>Етапно лечение</h3>
+      <p>Разделяне на комплексни процедури на етапи с отделно плащане за всеки.</p>
+    </div>
+    <div class="fin-card">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 6v36M14 16l10-10 10 10M14 32l10 10 10-10"/></svg>
+      <h3>Банков кредит</h3>
+      <p>Партньорство с водещи банки за дентално финансиране до 36 месеца.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="section-label">Безплатна консултация</div>
+  <div class="gold-line" style="margin:0 auto 2rem"></div>
+  <div class="section-title" style="color:var(--gold);max-width:700px;margin:0 auto 1.5rem">Разберете точната цена за <em>вашата усмивка</em></div>
+  <p style="color:rgba(248,244,240,.5);max-width:500px;margin:0 auto 3rem;line-height:1.8;font-weight:300">Запазете безплатна консултация и получете индивидуална оферта, съобразена с вашите нужди и цели.</p>
+  <a href="contact.html" class="btn-gold">Запазете консултация</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">AURUM DENTAL STUDIO</div>
+      <p class="footer-desc">Луксозна козметична дентална клиника в сърцето на София. Създаваме безупречни усмивки от 2012 година.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Навигация</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Контакти</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Услуги</div>
+      <ul class="footer-links">
+        <li><a href="services.html">Порцеланови фасети</a></li>
+        <li><a href="services.html">Избелване</a></li>
+        <li><a href="services.html">Имплантология</a></li>
+        <li><a href="services.html">Пълна усмивка</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Контакти</div>
+      <ul class="footer-links">
+        <li>бул. Витоша 89, София</li>
+        <li>+359 2 987 6543</li>
+        <li>info@aurumdental.bg</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Аурум Дентал Студио. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active')}})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelector('.menu-toggle')?.addEventListener('click',function(){document.querySelector('.nav-links').classList.toggle('open')});
+</script>
+</body>
+</html>

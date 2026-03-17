@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За нас | Дентал Прецизион</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--graphite:#2D3436;--mint:#00B894;--light:#DFE6E9;--white:#FFFFFF;--mint-dark:#00a381;--graphite-light:#636e72}
+body{font-family:'IBM Plex Sans',sans-serif;color:var(--graphite);background:var(--white);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'DM Serif Display',serif;font-weight:400}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--light);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--graphite)}
+.nav-logo svg{width:32px;height:32px}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--graphite-light);transition:color .3s;letter-spacing:.02em}
+.nav-links a:hover,.nav-links a.active{color:var(--mint)}
+.nav-cta{background:var(--mint);color:var(--white);padding:.55rem 1.3rem;border-radius:4px;font-weight:600;font-size:.85rem;transition:background .3s}
+.nav-cta:hover{background:var(--mint-dark)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:24px;height:2px;background:var(--graphite);transition:.3s}
+
+/* PAGE HERO */
+.page-hero{padding:140px 2rem 80px;background:var(--graphite);position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0L0 0 0 60' fill='none' stroke='rgba(255,255,255,.04)' stroke-width='.5'/%3E%3C/svg%3E") repeat}
+.page-hero-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.page-hero .section-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:.8rem}
+.page-hero h1{font-size:3rem;color:var(--white);margin-bottom:1rem}
+.page-hero p{color:rgba(223,230,233,.7);font-size:1.1rem;max-width:550px;margin:0 auto}
+
+/* STORY */
+.story{padding:6rem 2rem}
+.story-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.story-img{position:relative;border-radius:6px;overflow:hidden}
+.story-img img{width:100%;height:450px;object-fit:cover;border-radius:6px}
+.story-img::after{content:'';position:absolute;bottom:-8px;right:-8px;width:100%;height:100%;border:1px solid var(--mint);border-radius:6px;z-index:-1}
+.story h2{font-size:2.2rem;margin-bottom:1.2rem}
+.story p{color:var(--graphite-light);margin-bottom:1rem;font-size:.95rem;line-height:1.7}
+.story-highlight{display:flex;gap:2rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--light)}
+.story-highlight div{text-align:center}
+.story-highlight .num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--mint)}
+.story-highlight .lbl{font-size:.8rem;color:var(--graphite-light);text-transform:uppercase;letter-spacing:.05em}
+
+/* TEAM */
+.team{padding:6rem 2rem;background:var(--light)}
+.section-head{text-align:center;max-width:600px;margin:0 auto 3.5rem}
+.section-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:.8rem}
+.section-head h2{font-size:2.5rem;margin-bottom:1rem}
+.section-head p{color:var(--graphite-light);font-size:1rem}
+.team-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.team-card{background:var(--white);border-radius:4px;overflow:hidden;border:1px solid transparent;transition:all .3s}
+.team-card:hover{border-color:var(--mint);transform:translateY(-4px)}
+.team-card img{width:100%;height:240px;object-fit:cover}
+.team-info{padding:1.2rem}
+.team-info h4{font-size:1.05rem;margin-bottom:.2rem}
+.team-info .role{font-size:.8rem;color:var(--mint);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.4rem}
+.team-info p{font-size:.82rem;color:var(--graphite-light);line-height:1.5}
+
+/* EQUIPMENT */
+.equipment{padding:6rem 2rem;background:var(--graphite)}
+.equip-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.equip-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:2rem;transition:border-color .3s}
+.equip-card:hover{border-color:var(--mint)}
+.equip-card h4{color:var(--white);font-size:1.15rem;margin-bottom:.5rem}
+.equip-card .equip-model{color:var(--mint);font-size:.8rem;font-weight:600;letter-spacing:.04em;margin-bottom:.8rem}
+.equip-card p{color:rgba(223,230,233,.6);font-size:.85rem;line-height:1.6;margin-bottom:1rem}
+.equip-specs{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.equip-spec{font-size:.75rem;color:rgba(223,230,233,.5);display:flex;align-items:center;gap:.4rem}
+.equip-spec svg{width:12px;height:12px;color:var(--mint);flex-shrink:0}
+
+/* RESEARCH */
+.research{padding:6rem 2rem}
+.research-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.research-card{padding:2rem;border:1px solid var(--light);border-radius:4px}
+.research-card svg{width:40px;height:40px;color:var(--mint);margin-bottom:1rem}
+.research-card h4{font-size:1.1rem;margin-bottom:.6rem}
+.research-card p{color:var(--graphite-light);font-size:.88rem;line-height:1.6}
+
+/* PARTNERS */
+.partners{padding:4rem 2rem;background:var(--light);text-align:center}
+.partners h3{font-size:1rem;color:var(--graphite-light);font-family:'IBM Plex Sans',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+.partners-row{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;align-items:center}
+.partner-logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--graphite);opacity:.4;transition:opacity .3s}
+.partner-logo:hover{opacity:1}
+
+/* TIMELINE */
+.timeline{padding:6rem 2rem}
+.timeline-inner{max-width:800px;margin:0 auto;position:relative}
+.timeline-inner::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--light);transform:translateX(-50%)}
+.tl-item{display:flex;align-items:center;margin-bottom:3rem;position:relative}
+.tl-item:nth-child(odd){flex-direction:row-reverse}
+.tl-content{width:45%;padding:1.5rem;border:1px solid var(--light);border-radius:4px;transition:border-color .3s}
+.tl-content:hover{border-color:var(--mint)}
+.tl-year{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--mint);margin-bottom:.3rem}
+.tl-content p{font-size:.88rem;color:var(--graphite-light);line-height:1.5}
+.tl-dot{width:12px;height:12px;background:var(--mint);border-radius:50%;position:absolute;left:50%;transform:translateX(-50%);z-index:1;border:3px solid var(--white)}
+
+footer{background:#1a1f21;padding:4rem 2rem 2rem;color:rgba(223,230,233,.6)}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:3rem}
+.footer-brand h3{color:var(--white);font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:.8rem}
+.footer-brand p{font-size:.88rem;line-height:1.6;max-width:280px}
+footer h4{color:var(--white);font-size:.85rem;font-family:'IBM Plex Sans',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+footer ul{list-style:none}
+footer ul li{margin-bottom:.5rem}
+footer ul a{font-size:.88rem;transition:color .3s}
+footer ul a:hover{color:var(--mint)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;text-align:center;font-size:.8rem}
+
+@media(max-width:1024px){
+.story-inner{grid-template-columns:1fr}
+.story-img{max-width:500px;margin:0 auto}
+.team-grid{grid-template-columns:repeat(2,1fr)}
+.equip-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--white);flex-direction:column;padding:1.5rem;gap:1rem;border-bottom:1px solid var(--light)}
+.nav-links.open{display:flex}
+.burger{display:flex}
+.page-hero h1{font-size:2.2rem}
+.team-grid{grid-template-columns:1fr 1fr}
+.equip-grid{grid-template-columns:1fr}
+.research-inner{grid-template-columns:1fr}
+.timeline-inner::before{left:20px}
+.tl-item,.tl-item:nth-child(odd){flex-direction:row;padding-left:50px}
+.tl-content{width:100%}
+.tl-dot{left:20px}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+.team-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.story-highlight{flex-direction:column;gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><line x1="16" y1="4" x2="16" y2="28"/><line x1="4" y1="16" x2="28" y2="16"/><circle cx="16" cy="16" r="5" stroke="#00B894"/></svg>
+Дентал Прецизион
+</a>
+<ul class="nav-links">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html" class="active">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="prices.html">Ценоразпис</a></li>
+<li><a href="contact.html" class="nav-cta">Запази час</a></li>
+</ul>
+<button class="burger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+<div class="page-hero-inner">
+<div class="section-tag">За нас</div>
+<h1>Технология среща човечност</h1>
+<p>Ние сме екип от специалисти, обединени от вярата, че прецизността на дигиталната стоматология променя живота на пациентите.</p>
+</div>
+</section>
+
+<!-- STORY -->
+<section class="story reveal">
+<div class="story-inner">
+<div class="story-img">
+<img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&h=450&fit=crop" alt="Модерна дентална клиника">
+</div>
+<div>
+<h2>Клиника, родена от визията за точност</h2>
+<p>Дентал Прецизион е основана през 2014 г. от д-р Александър Василев с ясна мисия: да приложи технологиите на дигиталното производство в денталната медицина. Днес разполагаме с пълен дигитален работен поток от диагностика до финална реставрация.</p>
+<p>Нашата философия е проста: по-точна диагностика означава по-добро планиране, по-добро планиране означава по-предвидим резултат. Всяка процедура минава през дигитален протокол, който гарантира повторяемост и качество.</p>
+<p>Работим с водещи световни марки като Straumann, Nobel Biocare и Dentsply Sirona, за да осигурим на пациентите си достъп до най-доброто.</p>
+<div class="story-highlight">
+<div><div class="num">12</div><div class="lbl">Години опит</div></div>
+<div><div class="num">8</div><div class="lbl">Специалисти</div></div>
+<div><div class="num">15 000+</div><div class="lbl">Процедури</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TEAM -->
+<section class="team reveal">
+<div class="section-head">
+<div class="section-tag">Екип</div>
+<h2>8 специалисти, единен стандарт</h2>
+<p>Всеки член на нашия екип минава през непрекъснато обучение по дигитални протоколи.</p>
+</div>
+<div class="team-grid">
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=240&fit=crop" alt="Д-р Александър Василев">
+<div class="team-info">
+<h4>Д-р Александър Василев</h4>
+<div class="role">Основател, орална хирургия</div>
+<p>МУ-София, специализация в Берлин. Над 5000 имплантации. Сертифициран Straumann хирург.</p>
+</div>
+</div>
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?w=400&h=240&fit=crop" alt="Д-р Елена Кръстева">
+<div class="team-info">
+<h4>Д-р Елена Кръстева</h4>
+<div class="role">Дигитално протезиране</div>
+<p>МУ-Пловдив, CAD/CAM обучение в Цюрих. Специалист по CEREC реставрации.</p>
+</div>
+</div>
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1622253694242-abeb37a33e97?w=400&h=240&fit=crop" alt="Д-р Николай Тодоров">
+<div class="team-info">
+<h4>Д-р Николай Тодоров</h4>
+<div class="role">Пародонтология, лазер</div>
+<p>МУ-Варна, лазерна сертификация Aachen. Над 2000 лазерни процедури.</p>
+</div>
+</div>
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=240&fit=crop" alt="Д-р Мария Георгиева">
+<div class="team-info">
+<h4>Д-р Мария Георгиева</h4>
+<div class="role">Ортодонтия</div>
+<p>МУ-София, Invisalign Diamond Provider. Специалист по дигитална ортодонтия.</p>
+</div>
+</div>
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=240&fit=crop" alt="Д-р Петър Иванов">
+<div class="team-info">
+<h4>Д-р Петър Иванов</h4>
+<div class="role">Ендодонтия</div>
+<p>МУ-Пловдив, микроскопска ендодонтия. Zeiss OPMI Pico оператор с 25x увеличение.</p>
+</div>
+</div>
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1607990283143-e81e7a2c9349?w=400&h=240&fit=crop" alt="Д-р Силвия Младенова">
+<div class="team-info">
+<h4>Д-р Силвия Младенова</h4>
+<div class="role">Естетична стоматология</div>
+<p>МУ-София, DSD обучение в Мадрид. Дигитален дизайн на усмивка и фасети.</p>
+</div>
+</div>
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=240&fit=crop" alt="Д-р Борислав Христов">
+<div class="team-info">
+<h4>Д-р Борислав Христов</h4>
+<div class="role">Орална хирургия</div>
+<p>МУ-Варна, специализация в Виена. Nobel Biocare навигирана хирургия.</p>
+</div>
+</div>
+<div class="team-card">
+<img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=400&h=240&fit=crop" alt="Д-р Десислава Петрова">
+<div class="team-info">
+<h4>Д-р Десислава Петрова</h4>
+<div class="role">Детска стоматология</div>
+<p>МУ-София, адаптирани протоколи за деца. Минимално инвазивен подход.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equipment reveal">
+<div class="section-head">
+<div class="section-tag" style="color:var(--mint)">Оборудване</div>
+<h2 style="color:var(--white)">Технически спецификации</h2>
+<p style="color:rgba(223,230,233,.7)">Детайлен преглед на технологиите, с които работим всеки ден.</p>
+</div>
+<div class="equip-grid">
+<div class="equip-card">
+<h4>Интраорален скенер</h4>
+<div class="equip-model">CEREC Primescan AC</div>
+<p>Сканиране на цялата зъбна дъга за 60 секунди с точност до 3.5 микрона.</p>
+<div class="equip-specs">
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Точност: 3.5 μm</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Full-arch: 60 сек</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>AI обработка</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>HD 3D цвят</div>
+</div>
+</div>
+<div class="equip-card">
+<h4>CBCT томограф</h4>
+<div class="equip-model">Planmeca ProMax 3D Mid</div>
+<p>Триизмерна диагностика с минимална доза облъчване и висока резолюция.</p>
+<div class="equip-specs">
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Воксел: 75 μm</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>FOV: до 23x26 см</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Ultra Low Dose</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>DICOM формат</div>
+</div>
+</div>
+<div class="equip-card">
+<h4>CAD/CAM фреза</h4>
+<div class="equip-model">CEREC MC XL Premium</div>
+<p>Фрезоване на керамични и циркониеви реставрации директно в клиниката.</p>
+<div class="equip-specs">
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>4-осно фрезоване</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Точност: 25 μm</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Корона за 12 мин</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>e.max, циркония</div>
+</div>
+</div>
+<div class="equip-card">
+<h4>Дентален лазер</h4>
+<div class="equip-model">Fotona LightWalker AT</div>
+<p>Двувълнов Er:YAG + Nd:YAG лазер за твърди и меки тъкани.</p>
+<div class="equip-specs">
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Er:YAG 2940 nm</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Nd:YAG 1064 nm</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>TwinLight протокол</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>20W мощност</div>
+</div>
+</div>
+<div class="equip-card">
+<h4>Дентален микроскоп</h4>
+<div class="equip-model">Zeiss OPMI PROergo</div>
+<p>Оперативен микроскоп с 25x увеличение за ендодонтия и микрохирургия.</p>
+<div class="equip-specs">
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Увеличение: 25x</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>LED осветление</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>HD видеозапис</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Автофокус</div>
+</div>
+</div>
+<div class="equip-card">
+<h4>Хирургичен мотор</h4>
+<div class="equip-model">W&H Implantmed Plus</div>
+<p>Програмируем имплантологичен мотор с измерване на въртящ момент в реално време.</p>
+<div class="equip-specs">
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Торк: 5-80 Ncm</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>RPM: 15-40 000</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>ISQ измерване</div>
+<div class="equip-spec"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>Wireless педал</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research reveal">
+<div class="section-head">
+<div class="section-tag">Обучение и наука</div>
+<h2>Непрекъснато развитие</h2>
+</div>
+<div class="research-inner">
+<div class="research-card">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="32" height="32" rx="2"/><path d="M12 28V16l8-6 8 6v12"/><line x1="20" y1="20" x2="20" y2="28"/></svg>
+<h4>Академично партньорство</h4>
+<p>Сътрудничим с МУ-София и Charité Berlin за клинични изследвания в областта на навигираната имплантология и CAD/CAM протезирането.</p>
+</div>
+<div class="research-card">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="16"/><path d="M20 10v10l7 7"/></svg>
+<h4>Обучителен център</h4>
+<p>Провеждаме над 20 курса годишно за зъболекари от цяла България: CEREC, навигирана хирургия, лазерни протоколи и дигитална ортодонтия.</p>
+</div>
+<div class="research-card">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 32l12-12 6 6 14-18"/><polyline points="28,8 36,8 36,16"/></svg>
+<h4>Публикации</h4>
+<p>Нашите специалисти са автори на над 30 рецензирани статии в Journal of Prosthetic Dentistry, COIR и International Journal of Oral Implantology.</p>
+</div>
+<div class="research-card">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="12" width="24" height="18" rx="2"/><polyline points="8,14 20,22 32,14"/></svg>
+<h4>Конференции</h4>
+<p>Активно участие в EAO, DIGITAL DENTISTRY SHOW, IDS Cologne и ITI Congress с доклади и workshop сесии.</p>
+</div>
+</div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners reveal">
+<h3>Стратегически партньори</h3>
+<div class="partners-row">
+<div class="partner-logo">Straumann</div>
+<div class="partner-logo">Nobel Biocare</div>
+<div class="partner-logo">Dentsply Sirona</div>
+<div class="partner-logo">Invisalign</div>
+<div class="partner-logo">Planmeca</div>
+<div class="partner-logo">Fotona</div>
+<div class="partner-logo">Zeiss</div>
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline reveal">
+<div class="section-head">
+<div class="section-tag">История</div>
+<h2>Ключови моменти</h2>
+</div>
+<div class="timeline-inner">
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-year">2014</div><p>Д-р Василев основава клиниката с първия CEREC апарат в София.</p></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-year">2016</div><p>Въвеждаме CBCT скенер и пълен дигитален имплантологичен протокол.</p></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-year">2018</div><p>Първата навигирана All-on-4 операция в България. Получаване на ISO 9001:2015.</p></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-year">2020</div><p>Разширяваме с лазерен център и микроскопска ендодонтия. Екипът расте на 8 специалисти.</p></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-year">2023</div><p>Обновяване с Primescan AC и AI софтуер. Стартираме обучителен център.</p></div></div>
+<div class="tl-item"><div class="tl-dot"></div><div class="tl-content"><div class="tl-year">2025</div><p>15 000-на успешна процедура. Партньорство с Charité Berlin за клинични изследвания.</p></div></div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>Дентал Прецизион</h3>
+<p>Дигитална стоматологична клиника с пълен CAD/CAM работен процес.</p>
+</div>
+<div><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="about.html">За нас</a></li><li><a href="services.html">Услуги</a></li><li><a href="prices.html">Ценоразпис</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+<div><h4>Услуги</h4><ul><li><a href="services.html">Имплантология</a></li><li><a href="services.html">CAD/CAM</a></li><li><a href="services.html">Лазерна терапия</a></li><li><a href="services.html">Ортодонтия</a></li></ul></div>
+<div><h4>Контакти</h4><ul><li>бул. Витоша 128, София</li><li>+359 2 987 6543</li><li>info@dentalprecision.bg</li></ul></div>
+</div>
+<div class="footer-bottom">&copy; 2026 Дентал Прецизион. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Услуги | Дентал Хармония</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1B4D3E;--cream:#F5F0EB;--bronze:#C4956A;--dark:#1a1a1a;--light:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--cream);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Libre Baskerville',serif;font-weight:700}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(255,255,255,.97);box-shadow:0 2px 30px rgba(0,0,0,.08)}
+.nav-logo{font-family:'Libre Baskerville',serif;font-size:1.35rem;color:var(--light);font-weight:700;transition:color .4s}
+nav.scrolled .nav-logo{color:var(--green)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.85);font-size:.9rem;font-weight:500;letter-spacing:.3px;transition:color .4s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--bronze);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+nav.scrolled .nav-links a{color:var(--dark)}
+.nav-cta{background:var(--bronze)!important;color:var(--light)!important;padding:10px 24px;border-radius:50px;font-weight:600;transition:transform .3s,box-shadow .3s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(196,149,106,.4)}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{width:24px;height:2px;background:var(--light);transition:background .4s}
+nav.scrolled .hamburger span{background:var(--dark)}
+
+.page-hero{position:relative;height:55vh;min-height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.page-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1920&q=80') center/cover no-repeat}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,77,62,.6),rgba(27,77,62,.8))}
+.page-hero-content{position:relative;z-index:2;text-align:center;padding:0 24px}
+.section-label{font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:var(--bronze);margin-bottom:12px}
+.page-hero-content h1{font-size:clamp(2rem,4.5vw,3.5rem);color:var(--light);margin-bottom:16px}
+.page-hero-content p{color:rgba(255,255,255,.75);font-size:1.1rem;max-width:540px;margin:0 auto;line-height:1.7}
+
+/* SERVICES */
+.services-section{padding:100px 5%;max-width:1100px;margin:0 auto}
+.service-block{display:grid;grid-template-columns:80px 1fr;gap:36px;padding:56px 0;border-bottom:1px solid rgba(27,77,62,.08);align-items:start}
+.service-block:last-child{border-bottom:none}
+.svc-icon{width:72px;height:72px;background:linear-gradient(135deg,var(--green),#2a6b54);border-radius:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.svc-icon svg{width:32px;height:32px;fill:var(--light)}
+.svc-content h2{font-size:1.5rem;color:var(--green);margin-bottom:12px}
+.svc-content>p{color:#555;font-size:1rem;line-height:1.75;margin-bottom:20px;max-width:700px}
+.svc-features{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px}
+.svc-features li{list-style:none;color:#666;font-size:.9rem;padding-left:20px;position:relative;line-height:1.6}
+.svc-features li::before{content:'';position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--bronze)}
+
+/* CTA */
+.cta-section{padding:120px 5%;text-align:center;background:var(--green)}
+.cta-section h2{font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--light);margin-bottom:20px}
+.cta-section p{color:rgba(255,255,255,.7);font-size:1.05rem;max-width:500px;margin:0 auto 40px;line-height:1.7}
+.btn-primary{background:var(--bronze);color:var(--light);padding:16px 40px;border-radius:50px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:transform .3s,box-shadow .3s;display:inline-block}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(196,149,106,.45)}
+
+.sticky-btn{position:fixed;bottom:32px;right:32px;z-index:999;background:var(--bronze);color:var(--light);padding:16px 28px;border-radius:50px;font-weight:600;font-size:.9rem;box-shadow:0 8px 30px rgba(196,149,106,.4);display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s;cursor:pointer}
+.sticky-btn.visible{opacity:1;transform:translateY(0)}
+.sticky-btn:hover{transform:translateY(-3px)}
+.sticky-btn svg{width:18px;height:18px;fill:var(--light)}
+
+footer{background:var(--green);padding:80px 5% 40px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.footer-brand h3{font-size:1.4rem;color:var(--light);margin-bottom:16px}
+.footer-brand p{color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.7;max-width:280px}
+.footer-col h4{color:var(--bronze);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.footer-col a{display:block;color:rgba(255,255,255,.6);font-size:.9rem;margin-bottom:12px;transition:color .3s}
+.footer-col a:hover{color:var(--light)}
+.footer-bottom{max-width:1200px;margin:48px auto 0;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{color:rgba(255,255,255,.4);font-size:.82rem}
+
+@media(max-width:900px){
+  .service-block{grid-template-columns:1fr}
+  .svc-features{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .nav-links{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--green);flex-direction:column;padding:100px 40px;transition:right .4s}
+  .nav-links.open{right:0}
+  .nav-links a{color:var(--light)!important;font-size:1.1rem}
+  .hamburger{display:flex}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Дентал Хармония</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Начало</a>
+    <a href="about.html">За нас</a>
+    <a href="services.html">Услуги</a>
+    <a href="prices.html">Ценоразпис</a>
+    <a href="contact.html" class="nav-cta">Запази час</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label">Дентал Хармония</div>
+    <h1>Нашите услуги</h1>
+    <p>Пълен спектър от дентални услуги, извършени с внимание, прецизност и в атмосфера на абсолютен комфорт.</p>
+  </div>
+</section>
+
+<section class="services-section">
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C9.2 2 7 4.5 7 7.5c0 2 .8 3.7 2 4.8V21a1 1 0 001 1h4a1 1 0 001-1v-8.7c1.2-1.1 2-2.8 2-4.8C17 4.5 14.8 2 12 2zm1 17h-2v-5.1a5.6 5.6 0 001 .1c.3 0 .7 0 1-.1V19zm1.5-8.2l-.5.4V13h-4v-1.8l-.5-.4C8.6 10 8 8.8 8 7.5 8 5.1 9.8 3 12 3s4 2.1 4 4.5c0 1.3-.6 2.5-1.5 3.3z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Имплантология</h2>
+      <p>Денталните импланти са златният стандарт за възстановяване на липсващи зъби. Нашият екип използва водещи системи като Straumann и Nobel Biocare за резултати, които издържат цял живот.</p>
+      <ul class="svc-features">
+        <li>Единични импланти и мостове върху импланти</li>
+        <li>All-on-4 и All-on-6 протоколи</li>
+        <li>3D навигирана имплантация</li>
+        <li>Костна аугментация и синус лифт</li>
+        <li>Незабавно натоварване (зъби за 1 ден)</li>
+        <li>Доживотна гаранция на импланта</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M4.5 9.5a5.5 5.5 0 0111 0c0 2.1-1.2 4-3 4.9V20a1 1 0 01-1 1h-3a1 1 0 01-1-1v-5.6c-1.8-.9-3-2.8-3-4.9zm14 0a3.5 3.5 0 00-2-3.2V4a1 1 0 012 0v2.3a3.5 3.5 0 012 3.2c0 1.3-.7 2.5-1.7 3.1l-.3.2V20a1 1 0 01-2 0v-7.2l-.3-.2A3.5 3.5 0 0118.5 9.5z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Ортодонтия</h2>
+      <p>Изправете зъбите си дискретно и комфортно. Предлагаме пълна гама ортодонтски решения за пациенти на всяка възраст — от деца до възрастни.</p>
+      <ul class="svc-features">
+        <li>Invisalign невидими алайнери</li>
+        <li>Керамични (бели) брекети</li>
+        <li>Метални брекети за деца</li>
+        <li>Лингвални (вътрешни) брекети</li>
+        <li>Ретейнери и стабилизиране</li>
+        <li>Дигитално планиране на лечението</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 2.6 1.4 4.8 3.5 6v.5a2.5 2.5 0 005 0V15c2.1-1.2 3.5-3.4 3.5-6a7 7 0 00-7-7zm0 2a5 5 0 015 5c0 1.9-1 3.5-2.6 4.4l-.4.2V15.5a.5.5 0 01-1 0V14h-2v1.5a.5.5 0 01-1 0v-1.9l-.4-.2A5 5 0 017 9a5 5 0 015-5zm-1 16h2v2a1 1 0 01-2 0v-2z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Избелване</h2>
+      <p>Върнете блясъка на вашата усмивка с професионално избелване. Безопасни и ефективни методи за видимо по-бели зъби от първата процедура.</p>
+      <ul class="svc-features">
+        <li>Кабинетно избелване ZOOM</li>
+        <li>Домашно избелване с индивидуални шини</li>
+        <li>Комбинирани програми за максимален ефект</li>
+        <li>Избелване на единичен девитализиран зъб</li>
+        <li>До 8 нюанса по-бели зъби</li>
+        <li>Безопасно за емайла</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17a2 2 0 002 2h4a2 2 0 002-2v-2.3c1.8-1.2 3-3.3 3-5.7 0-3.9-3.1-7-7-7zm2 13.9V17h-4v-1.1c.6.1 1.3.1 2 .1s1.4 0 2-.1zM12 4c2.8 0 5 2.2 5 5s-2.2 5-5 5-5-2.2-5-5 2.2-5 5-5z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Протезиране</h2>
+      <p>Възстановяваме формата, функцията и естетиката на зъбите с висококачествени протезни конструкции, изработени с CAD/CAM технология.</p>
+      <ul class="svc-features">
+        <li>Циркониеви и керамични коронки</li>
+        <li>Мостови конструкции</li>
+        <li>Подвижни протези</li>
+        <li>Протези върху импланти</li>
+        <li>Inlay и Onlay възстановявания</li>
+        <li>Еднодневни коронки с CEREC</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M14.5 4a4.5 4.5 0 00-4 2.5A4.5 4.5 0 006.5 4 4.5 4.5 0 002 8.5C2 12.6 7 17 10.5 19.8 14 17 19 12.6 19 8.5A4.5 4.5 0 0014.5 4zm-4 13.6C7.7 15.3 4 11.6 4 8.5a2.5 2.5 0 015 0 2.5 2.5 0 015 0c0 3.1-3.7 6.8-6.5 9.1zM20 4a3 3 0 00-3 3h2a1 1 0 012 0h2a3 3 0 00-3-3z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Детска стоматология</h2>
+      <p>Специално обучен екип за работа с деца. Превръщаме посещението при зъболекар в забавно приключение, без страх и сълзи.</p>
+      <ul class="svc-features">
+        <li>Профилактични прегледи и флуоризация</li>
+        <li>Силанти за защита на постоянните зъби</li>
+        <li>Безболезнено лечение на кариес</li>
+        <li>Детски коронки и екстракции</li>
+        <li>Ортодонтия за деца и юноши</li>
+        <li>Обучение за правилна орална хигиена</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm1-13h-2v5.4l4.2 2.5 1-1.7-3.2-1.9V7z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Естетична стоматология</h2>
+      <p>Създаваме перфектни усмивки чрез комбинация от изкуство и наука. Пълен дизайн на усмивката, съобразен с чертите на вашето лице.</p>
+      <ul class="svc-features">
+        <li>Порцеланови фасети (венири)</li>
+        <li>Директен бондинг с композит</li>
+        <li>Дигитален дизайн на усмивката (DSD)</li>
+        <li>Гингивопластика (корекция на венците)</li>
+        <li>Пълна рехабилитация на усмивката</li>
+        <li>Mock-up преди окончателното лечение</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Ендодонтия</h2>
+      <p>Спасяваме зъби чрез прецизно лечение на коренови канали с дентален микроскоп. Съвременните техники гарантират безболезненост и висок процент успеваемост.</p>
+      <ul class="svc-features">
+        <li>Първично ендодонтско лечение</li>
+        <li>Релечение на неуспешна ендодонтия</li>
+        <li>Микроскопска ендодонтия</li>
+        <li>Апикална хирургия</li>
+        <li>Лечение на травмирани зъби</li>
+        <li>Машинна обработка с NiTi инструменти</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-block reveal">
+    <div class="svc-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 7h-4V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v3H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM10 4h4v3h-4V4zm10 16H4V9h16v11zm-7-9h-2v3H8v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </div>
+    <div class="svc-content">
+      <h2>Орална хирургия</h2>
+      <p>Сложни екстракции, хирургични процедури и костна пластика, извършени от опитен орален хирург с минимална инвазивност и бързо възстановяване.</p>
+      <ul class="svc-features">
+        <li>Екстракция на ретинирани мъдреци</li>
+        <li>Костна аугментация</li>
+        <li>Синус лифт (отворен и затворен)</li>
+        <li>Резекция на коренов връх</li>
+        <li>Френулектомия</li>
+        <li>Биопсия на меки тъкани</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<section class="cta-section">
+  <h2 class="reveal">Нуждаете се от консултация?</h2>
+  <p class="reveal">Свържете се с нас за безплатна първоначална консултация. Ще изготвим индивидуален план за лечение, съобразен с вашите нужди.</p>
+  <a href="contact.html" class="btn-primary reveal">Запази безплатна консултация</a>
+</section>
+
+<a href="contact.html" class="sticky-btn" id="stickyBtn">
+  <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5v-5z"/></svg>
+  Запази час
+</a>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>Дентал Хармония</h3><p>Вашата спа дентална клиника в сърцето на София. Създаваме усмивки в атмосфера на спокойствие и комфорт.</p></div>
+    <div class="footer-col"><h4>Навигация</h4><a href="index.html">Начало</a><a href="about.html">За нас</a><a href="services.html">Услуги</a><a href="prices.html">Ценоразпис</a><a href="contact.html">Контакти</a></div>
+    <div class="footer-col"><h4>Услуги</h4><a href="services.html">Имплантология</a><a href="services.html">Ортодонтия</a><a href="services.html">Избелване</a><a href="services.html">Протезиране</a><a href="services.html">Естетична стоматология</a></div>
+    <div class="footer-col"><h4>Контакти</h4><a href="tel:+35924123456">+359 2 412 34 56</a><a href="mailto:info@dentalharmony.bg">info@dentalharmony.bg</a><a>бул. Витоша 89, София 1000</a><a>Пон-Пет: 08:00 - 20:00</a><a>Съб: 09:00 - 15:00</a></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Дентал Хармония. Всички права запазени.</p><p>Създадено с грижа за вашата усмивка</p></div>
+</footer>
+
+<script>
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>80)});
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open')});
+const revealEls=document.querySelectorAll('.reveal');
+const revealObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');revealObs.unobserve(e.target)}})},{threshold:.15});
+revealEls.forEach(el=>revealObs.observe(el));
+const stickyBtn=document.getElementById('stickyBtn');
+window.addEventListener('scroll',()=>{stickyBtn.classList.toggle('visible',window.scrollY>400)});
+</script>
+</body>
+</html>

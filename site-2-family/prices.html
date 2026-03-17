@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ценоразпис | Семейна Дентална Клиника Усмивка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#4A90D9;--white:#FFFFFF;--amber:#FFB347;--dark:#2C3E50;--light:#F8FAFC;--gray:#6B7B8D;--blue-light:#E8F1FB;--amber-light:#FFF3E0}
+body{font-family:'Manrope',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'DM Serif Text',serif;font-weight:400}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,0.06);padding:0 5%}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'DM Serif Text',serif;font-size:1.2rem;color:var(--blue)}
+.nav-logo svg{width:36px;height:36px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:0.95rem;font-weight:500;color:var(--gray);transition:color 0.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-cta{background:var(--amber);color:var(--white);padding:10px 24px;border-radius:50px;font-weight:600;font-size:0.9rem;transition:transform 0.3s,box-shadow 0.3s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,179,71,0.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:24px;height:2px;background:var(--dark);border-radius:2px}
+
+.page-hero{padding:130px 5% 60px;background:linear-gradient(135deg,var(--blue-light),var(--amber-light));text-align:center}
+.page-hero h1{font-size:2.8rem;margin-bottom:12px}
+.page-hero p{color:var(--gray);font-size:1.1rem;max-width:550px;margin:0 auto}
+
+/* PRICES */
+.prices{padding:80px 5%;max-width:1000px;margin:0 auto}
+.price-category{margin-bottom:48px}
+.price-category-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.price-category-header .cat-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.price-category-header .cat-icon svg{width:26px;height:26px}
+.price-category-header h2{font-size:1.5rem}
+.price-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.price-table thead th{background:var(--blue);color:var(--white);padding:14px 20px;text-align:left;font-weight:600;font-size:0.9rem}
+.price-table thead th:last-child{text-align:right}
+.price-table tbody td{padding:14px 20px;border-bottom:1px solid #EDF2F7;font-size:0.95rem}
+.price-table tbody tr:last-child td{border-bottom:none}
+.price-table tbody tr:hover{background:var(--blue-light)}
+.price-table tbody td:last-child{text-align:right;font-weight:700;color:var(--blue);white-space:nowrap}
+
+/* INFO NOTE */
+.info-note{max-width:1000px;margin:0 auto 60px;background:var(--amber-light);padding:28px 32px;border-radius:20px;display:flex;gap:16px;align-items:flex-start}
+.info-note svg{width:28px;height:28px;flex-shrink:0;color:var(--amber);margin-top:2px}
+.info-note-text h3{font-size:1.1rem;margin-bottom:6px}
+.info-note-text p{color:var(--gray);font-size:0.92rem;line-height:1.6}
+
+/* INSURANCE */
+.insurance{padding:60px 5%;background:var(--light)}
+.insurance-inner{max-width:1000px;margin:0 auto;text-align:center}
+.insurance-inner h2{font-size:2rem;margin-bottom:16px}
+.insurance-inner>p{color:var(--gray);font-size:1rem;line-height:1.6;margin-bottom:30px}
+.insurance-logos{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.insurance-item{background:var(--white);padding:20px 28px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.05);font-weight:600;font-size:0.95rem;color:var(--dark)}
+
+.cta-section{padding:80px 5%;background:linear-gradient(135deg,var(--blue),#3A7BC8);text-align:center;color:var(--white)}
+.cta-section h2{font-size:2.2rem;margin-bottom:16px}
+.cta-section p{font-size:1.1rem;opacity:0.9;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.btn-amber{background:var(--amber);color:var(--white);padding:16px 40px;border-radius:50px;font-weight:700;font-size:1.05rem;transition:all 0.3s;display:inline-flex;align-items:center;gap:10px}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,179,71,0.4)}
+
+footer{background:var(--dark);color:rgba(255,255,255,0.7);padding:60px 5% 30px}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand h3{font-family:'DM Serif Text',serif;color:var(--white);font-size:1.3rem;margin-bottom:12px}
+.footer-brand p{font-size:0.9rem;line-height:1.6;margin-bottom:16px}
+.footer-col h4{color:var(--white);font-size:1rem;margin-bottom:16px;font-family:'DM Serif Text',serif}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:0.9rem;transition:color 0.3s}
+.footer-col a:hover{color:var(--amber)}
+.footer-bottom{max-width:1200px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);text-align:center;font-size:0.85rem}
+
+@media(max-width:900px){
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;width:100%;background:var(--white);padding:20px 5%;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+  .page-hero h1{font-size:2rem}
+  .price-table thead th,.price-table tbody td{padding:10px 14px;font-size:0.85rem}
+  .footer-inner{grid-template-columns:1fr}
+  .info-note{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-inner">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none"><path d="M18 3C12 3 9 7 9 12c0 8 9 21 9 21s9-13 9-21c0-5-3-9-9-9z" fill="#4A90D9" opacity="0.2"/><path d="M18 6c-3.5 0-6 2.5-6 6.5C12 18 18 28 18 28s6-10 6-15.5C24 8.5 21.5 6 18 6z" fill="#4A90D9"/><circle cx="18" cy="13" r="3" fill="#fff"/></svg>
+    Клиника Усмивка
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Начало</a></li>
+    <li><a href="about.html">За нас</a></li>
+    <li><a href="services.html">Услуги</a></li>
+    <li><a href="prices.html" class="active">Ценоразпис</a></li>
+    <li><a href="contact.html">Контакти</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Запази час</a>
+  <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+</nav>
+
+<section class="page-hero">
+  <h1 class="reveal">Ценоразпис</h1>
+  <p class="reveal">Прозрачни цени без скрити разходи. Качеството не е компромис.</p>
+</section>
+
+<section class="prices">
+
+  <!-- INFO NOTE -->
+  <div class="info-note reveal">
+    <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="currentColor" opacity="0.2"/><path d="M14 8v2M14 13v7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div class="info-note-text">
+      <h3>Важна информация</h3>
+      <p>Посочените цени са ориентировъчни. Окончателната цена се определя след преглед и изготвяне на индивидуален план за лечение. Предлагаме разсрочено плащане на всички процедури над 500 лв.</p>
+    </div>
+  </div>
+
+  <!-- ПРЕГЛЕД И ДИАГНОСТИКА -->
+  <div class="price-category reveal">
+    <div class="price-category-header">
+      <div class="cat-icon" style="background:var(--blue-light)">
+        <svg viewBox="0 0 26 26" fill="none"><circle cx="11" cy="11" r="7" stroke="#4A90D9" stroke-width="2"/><line x1="16" y1="16" x2="22" y2="22" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <h2>Преглед и диагностика</h2>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Процедура</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Първичен преглед и консултация</td><td>40 лв</td></tr>
+        <tr><td>Контролен преглед</td><td>Безплатно</td></tr>
+        <tr><td>Панорамна рентгенова снимка</td><td>35 лв</td></tr>
+        <tr><td>Секторна рентгенова снимка</td><td>15 лв</td></tr>
+        <tr><td>3D скенер (CBCT)</td><td>120 лв</td></tr>
+        <tr><td>Изготвяне на план за лечение</td><td>Безплатно</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ИМПЛАНТОЛОГИЯ -->
+  <div class="price-category reveal">
+    <div class="price-category-header">
+      <div class="cat-icon" style="background:var(--amber-light)">
+        <svg viewBox="0 0 26 26" fill="none"><rect x="10" y="3" width="6" height="8" rx="3" fill="#FFB347"/><rect x="10.5" y="11" width="5" height="3" fill="#FFB347" opacity="0.5"/><path d="M9 14h8l-1 9h-6z" fill="#FFB347" opacity="0.3"/></svg>
+      </div>
+      <h2>Имплантология</h2>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Процедура</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Имплант Straumann (Швейцария)</td><td>1 800 лв</td></tr>
+        <tr><td>Имплант Nobel Biocare (Швеция)</td><td>1 900 лв</td></tr>
+        <tr><td>Имплант MIS (Израел)</td><td>1 200 лв</td></tr>
+        <tr><td>Циркониева коронка върху имплант</td><td>850 лв</td></tr>
+        <tr><td>Костна аугментация</td><td>от 400 лв</td></tr>
+        <tr><td>Синус лифт (отворен)</td><td>от 800 лв</td></tr>
+        <tr><td>Навигиран шаблон за имплантация</td><td>350 лв</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ОРТОДОНТИЯ -->
+  <div class="price-category reveal">
+    <div class="price-category-header">
+      <div class="cat-icon" style="background:#E8F8E8">
+        <svg viewBox="0 0 26 26" fill="none"><rect x="4" y="10" width="18" height="6" rx="3" fill="#4CAF50" opacity="0.3"/><circle cx="8" cy="13" r="2" fill="#4CAF50"/><circle cx="13" cy="13" r="2" fill="#4CAF50"/><circle cx="18" cy="13" r="2" fill="#4CAF50"/></svg>
+      </div>
+      <h2>Ортодонтия</h2>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Процедура</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Ортодонтска консултация с анализ</td><td>60 лв</td></tr>
+        <tr><td>Метални брекети (двете челюсти)</td><td>от 2 200 лв</td></tr>
+        <tr><td>Керамични брекети (двете челюсти)</td><td>от 3 000 лв</td></tr>
+        <tr><td>Invisalign Lite</td><td>от 3 500 лв</td></tr>
+        <tr><td>Invisalign Comprehensive</td><td>от 5 500 лв</td></tr>
+        <tr><td>Ретейнер (фиксиран)</td><td>180 лв</td></tr>
+        <tr><td>Подвижен ретейнер</td><td>250 лв</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ИЗБЕЛВАНЕ -->
+  <div class="price-category reveal">
+    <div class="price-category-header">
+      <div class="cat-icon" style="background:var(--blue-light)">
+        <svg viewBox="0 0 26 26" fill="none"><path d="M13 3c-4 0-7 3-7 7.5 0 6 7 14.5 7 14.5s7-8.5 7-14.5C20 6 17 3 13 3z" fill="#4A90D9" opacity="0.25"/><path d="M10 10l2 2 4-3" stroke="#4A90D9" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h2>Избелване</h2>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Процедура</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Професионално избелване ZOOM</td><td>550 лв</td></tr>
+        <tr><td>Професионално избелване Beyond</td><td>450 лв</td></tr>
+        <tr><td>Домашно избелване (с индивидуални шини)</td><td>280 лв</td></tr>
+        <tr><td>Вътрешно избелване (един зъб)</td><td>80 лв</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ПРОТЕЗИРАНЕ -->
+  <div class="price-category reveal">
+    <div class="price-category-header">
+      <div class="cat-icon" style="background:#F3E8FB">
+        <svg viewBox="0 0 26 26" fill="none"><path d="M5 14c0-5 3.6-9 8-9s8 4 8 9" stroke="#9C27B0" stroke-width="2" fill="none"/><rect x="7" y="13" width="12" height="6" rx="3" fill="#9C27B0" opacity="0.25"/></svg>
+      </div>
+      <h2>Протезиране</h2>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Процедура</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Циркониева коронка</td><td>650 лв</td></tr>
+        <tr><td>Метало-керамична коронка</td><td>380 лв</td></tr>
+        <tr><td>E-max коронка</td><td>700 лв</td></tr>
+        <tr><td>Керамичен виниър</td><td>750 лв</td></tr>
+        <tr><td>Композитен виниър</td><td>250 лв</td></tr>
+        <tr><td>Цяла подвижна протеза</td><td>от 800 лв</td></tr>
+        <tr><td>Частична протеза</td><td>от 600 лв</td></tr>
+        <tr><td>Временна коронка</td><td>60 лв</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ДЕТСКА СТОМАТОЛОГИЯ -->
+  <div class="price-category reveal">
+    <div class="price-category-header">
+      <div class="cat-icon" style="background:var(--amber-light)">
+        <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="10" r="6" fill="#FFB347" opacity="0.25"/><circle cx="10" cy="9" r="1.5" fill="#FFB347"/><circle cx="16" cy="9" r="1.5" fill="#FFB347"/><path d="M10 13c1 2 2.5 2.5 3 2.5s2-.5 3-2.5" stroke="#FFB347" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h2>Детска стоматология</h2>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Процедура</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Детски профилактичен преглед</td><td>30 лв</td></tr>
+        <tr><td>Силантиране (един зъб)</td><td>35 лв</td></tr>
+        <tr><td>Флуоридна обработка</td><td>40 лв</td></tr>
+        <tr><td>Пломба на млечен зъб</td><td>60 лв</td></tr>
+        <tr><td>Пломба на постоянен зъб (дете)</td><td>80 лв</td></tr>
+        <tr><td>Екстракция на млечен зъб</td><td>40 лв</td></tr>
+        <tr><td>Детски ортодонтски апарат</td><td>от 600 лв</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- INSURANCE -->
+<section class="insurance reveal">
+  <div class="insurance-inner">
+    <h2>Работим с водещи застрахователи</h2>
+    <p>Имате здравна застраховка? Свържете се с нас, за да проверим покритието на вашата полица. Работим с повечето застрахователни компании в България.</p>
+    <div class="insurance-logos">
+      <div class="insurance-item">ДЗИ Здравно</div>
+      <div class="insurance-item">Булстрад Живот</div>
+      <div class="insurance-item">Алианц България</div>
+      <div class="insurance-item">Уника Живот</div>
+      <div class="insurance-item">Дженерали</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section reveal">
+  <h2>Нуждаете се от консултация за цена?</h2>
+  <p>Свържете се с нас за безплатна консултация и индивидуална ценова оферта.</p>
+  <a href="contact.html" class="btn-amber">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Запази безплатен преглед
+  </a>
+</section>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-brand">
+    <h3>Клиника Усмивка</h3>
+    <p>Семейна дентална клиника с 15+ години опит. Грижим се за усмивките на вашето семейство с любов и професионализъм.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Навигация</h4>
+    <ul>
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="prices.html">Ценоразпис</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Услуги</h4>
+    <ul>
+      <li><a href="services.html">Имплантология</a></li>
+      <li><a href="services.html">Ортодонтия</a></li>
+      <li><a href="services.html">Детска стоматология</a></li>
+      <li><a href="services.html">Избелване</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Контакти</h4>
+    <ul>
+      <li>бул. Витоша 120, София</li>
+      <li>+359 2 987 6543</li>
+      <li>info@usmivka.bg</li>
+      <li>Пон-Пет: 08:00-20:00</li>
+      <li>Съб: 09:00-15:00</li>
+    </ul>
+  </div>
+</div>
+<div class="footer-bottom">&copy; 2026 Семейна Дентална Клиника Усмивка. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');observer.unobserve(e.target)}})},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дентални Шаблони — Колекция А: Утвърден Професионализъм</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-card: #141414;
+            --bg-hover: #1a1a1a;
+            --text: #f0f0f0;
+            --text-muted: #888;
+            --accent: #00B894;
+            --accent2: #B8860B;
+            --border: #222;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 24px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .stat { text-align: center; }
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 32px;
+        }
+
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent);
+        }
+
+        .card-preview {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: #0d0d0d;
+            overflow: hidden;
+        }
+
+        .card-preview iframe {
+            width: 200%;
+            height: 200%;
+            border: none;
+            transform: scale(0.5);
+            transform-origin: top left;
+            pointer-events: none;
+        }
+
+        .card-preview-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.8) 100%);
+            z-index: 2;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-palette {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.06);
+            color: var(--text-muted);
+        }
+
+        .card-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card-link:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .card-link svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">Колекция А</div>
+        <h1>Дентални Шаблони</h1>
+        <p>5 уникални многостранични уебсайта за дентални клиники в България. Всеки с различна визия, атмосфера и целева аудитория.</p>
+        <div class="stats-row">
+            <div class="stat">
+                <div class="stat-num">5</div>
+                <div class="stat-label">Сайта</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">25</div>
+                <div class="stat-label">Страници</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">5</div>
+                <div class="stat-label">Палитри</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="grid">
+        <!-- Site 1: Wellness -->
+        <div class="card">
+            <div class="card-preview">
+                <iframe src="site-1-wellness/index.html" loading="lazy" sandbox="allow-same-origin" title="Дентал Хармония Preview"></iframe>
+                <div class="card-preview-overlay"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-palette">
+                    <div class="color-dot" style="background:#1B4D3E"></div>
+                    <div class="color-dot" style="background:#F5F0EB"></div>
+                    <div class="color-dot" style="background:#C4956A"></div>
+                </div>
+                <h2 class="card-title">Дентал Хармония</h2>
+                <div class="card-subtitle">Спа & Уелнес Дентална Клиника</div>
+                <p class="card-desc">Успокояваща атмосфера на спа център. Паралакс ефекти, анимирани статистики, елегантна типография. Място, което искате да посетите.</p>
+                <div class="card-tags">
+                    <span class="tag">Parallax</span>
+                    <span class="tag">Counter Animation</span>
+                    <span class="tag">SVG Icons</span>
+                    <span class="tag">Sticky CTA</span>
+                </div>
+                <div class="card-links">
+                    <a href="site-1-wellness/index.html" class="card-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>Начало</a>
+                    <a href="site-1-wellness/about.html" class="card-link">За нас</a>
+                    <a href="site-1-wellness/services.html" class="card-link">Услуги</a>
+                    <a href="site-1-wellness/prices.html" class="card-link">Цени</a>
+                    <a href="site-1-wellness/contact.html" class="card-link">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 2: Family -->
+        <div class="card">
+            <div class="card-preview">
+                <iframe src="site-2-family/index.html" loading="lazy" sandbox="allow-same-origin" title="Усмивка Preview"></iframe>
+                <div class="card-preview-overlay"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-palette">
+                    <div class="color-dot" style="background:#4A90D9"></div>
+                    <div class="color-dot" style="background:#FFFFFF"></div>
+                    <div class="color-dot" style="background:#FFB347"></div>
+                </div>
+                <h2 class="card-title">Клиника Усмивка</h2>
+                <div class="card-subtitle">Семейна Дентална Клиника</div>
+                <p class="card-desc">Топла и приветлива. Заоблени форми, меки сенки, весел но професионален дизайн. Идеална за семейства с деца.</p>
+                <div class="card-tags">
+                    <span class="tag">Rounded Design</span>
+                    <span class="tag">FAQ Accordion</span>
+                    <span class="tag">Soft Shadows</span>
+                    <span class="tag">Family-Friendly</span>
+                </div>
+                <div class="card-links">
+                    <a href="site-2-family/index.html" class="card-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>Начало</a>
+                    <a href="site-2-family/about.html" class="card-link">За нас</a>
+                    <a href="site-2-family/services.html" class="card-link">Услуги</a>
+                    <a href="site-2-family/prices.html" class="card-link">Цени</a>
+                    <a href="site-2-family/contact.html" class="card-link">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 3: Cosmetic -->
+        <div class="card">
+            <div class="card-preview">
+                <iframe src="site-3-cosmetic/index.html" loading="lazy" sandbox="allow-same-origin" title="Аурум Дентал Preview"></iframe>
+                <div class="card-preview-overlay"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-palette">
+                    <div class="color-dot" style="background:#0D0D0D; border-color:#444"></div>
+                    <div class="color-dot" style="background:#F8F4F0"></div>
+                    <div class="color-dot" style="background:#B8860B"></div>
+                </div>
+                <h2 class="card-title">Аурум Дентал Студио</h2>
+                <div class="card-subtitle">Луксозна Козметична Дентална Клиника</div>
+                <p class="card-desc">Тъмна елегантност с златни акценти. Before/After слайдер, хоризонтална галерия. Премиум козметична стоматология.</p>
+                <div class="card-tags">
+                    <span class="tag">Dark Theme</span>
+                    <span class="tag">Gold Accents</span>
+                    <span class="tag">Before/After</span>
+                    <span class="tag">Horizontal Scroll</span>
+                </div>
+                <div class="card-links">
+                    <a href="site-3-cosmetic/index.html" class="card-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>Начало</a>
+                    <a href="site-3-cosmetic/about.html" class="card-link">За нас</a>
+                    <a href="site-3-cosmetic/services.html" class="card-link">Услуги</a>
+                    <a href="site-3-cosmetic/prices.html" class="card-link">Цени</a>
+                    <a href="site-3-cosmetic/contact.html" class="card-link">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 4: Kids -->
+        <div class="card">
+            <div class="card-preview">
+                <iframe src="site-4-kids/index.html" loading="lazy" sandbox="allow-same-origin" title="Зъбландия Preview"></iframe>
+                <div class="card-preview-overlay"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-palette">
+                    <div class="color-dot" style="background:#6C5CE7"></div>
+                    <div class="color-dot" style="background:#00CEC9"></div>
+                    <div class="color-dot" style="background:#FFEAA7"></div>
+                </div>
+                <h2 class="card-title">Зъбландия</h2>
+                <div class="card-subtitle">Детска Дентална Клиника</div>
+                <p class="card-desc">Весела и цветна. Органични форми, анимиран зъбен маскот, секция за първо посещение. Децата я обожават, родителите й се доверяват.</p>
+                <div class="card-tags">
+                    <span class="tag">Blob Shapes</span>
+                    <span class="tag">Tooth Mascot</span>
+                    <span class="tag">Colorful</span>
+                    <span class="tag">Pediatric</span>
+                </div>
+                <div class="card-links">
+                    <a href="site-4-kids/index.html" class="card-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>Начало</a>
+                    <a href="site-4-kids/about.html" class="card-link">За нас</a>
+                    <a href="site-4-kids/services.html" class="card-link">Услуги</a>
+                    <a href="site-4-kids/prices.html" class="card-link">Цени</a>
+                    <a href="site-4-kids/contact.html" class="card-link">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 5: Precision -->
+        <div class="card">
+            <div class="card-preview">
+                <iframe src="site-5-precision/index.html" loading="lazy" sandbox="allow-same-origin" title="Дентал Прецизион Preview"></iframe>
+                <div class="card-preview-overlay"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-palette">
+                    <div class="color-dot" style="background:#2D3436"></div>
+                    <div class="color-dot" style="background:#00B894"></div>
+                    <div class="color-dot" style="background:#DFE6E9"></div>
+                </div>
+                <h2 class="card-title">Дентал Прецизион</h2>
+                <div class="card-subtitle">Високотехнологична Дентална Клиника</div>
+                <p class="card-desc">Хирургична прецизност в дизайна. Геометрични решетки, технически спецификации, сертификационни значки. Дигитална стоматология.</p>
+                <div class="card-tags">
+                    <span class="tag">Geometric Grid</span>
+                    <span class="tag">Tech Specs</span>
+                    <span class="tag">Certifications</span>
+                    <span class="tag">CAD/CAM</span>
+                </div>
+                <div class="card-links">
+                    <a href="site-5-precision/index.html" class="card-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>Начало</a>
+                    <a href="site-5-precision/about.html" class="card-link">За нас</a>
+                    <a href="site-5-precision/services.html" class="card-link">Услуги</a>
+                    <a href="site-5-precision/prices.html" class="card-link">Цени</a>
+                    <a href="site-5-precision/contact.html" class="card-link">Контакти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Дентални Шаблони — Колекция А: Утвърден Професионализъм &bull; 5 сайта &bull; 25 страници</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 150);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

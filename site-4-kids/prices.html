@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ценоразпис - Зъбландия | Детска дентална клиника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#6C5CE7;--turquoise:#00CEC9;--yellow:#FFEAA7;--white:#fff;--dark:#2d3436;--light-purple:#a29bfe;--bg:#f8f7ff}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',sans-serif;color:var(--dark);background:var(--bg);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(108,92,231,.1);padding:0 5%}
+nav .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.5rem;color:var(--purple)}
+nav .logo svg{width:40px;height:40px}
+nav ul{display:flex;list-style:none;gap:28px}
+nav ul a{font-weight:600;font-size:.95rem;color:var(--dark);transition:color .3s}
+nav ul a:hover,nav ul a.active{color:var(--purple)}
+nav .cta-btn{background:var(--purple);color:#fff;padding:10px 24px;border-radius:50px;font-weight:700;font-size:.9rem;transition:transform .3s,box-shadow .3s}
+nav .cta-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(108,92,231,.4)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:25px;height:3px;background:var(--purple);border-radius:3px}
+.page-header{padding:140px 5% 80px;text-align:center;background:linear-gradient(135deg,#f8f7ff 0%,#e8e4ff 50%,#dff9f8 100%);position:relative}
+.page-header::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:80px;background:var(--white);clip-path:ellipse(55% 100% at 50% 100%)}
+.page-header h1{font-size:2.8rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.page-header p{font-size:1.1rem;color:#636e72;max-width:520px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:2.2rem;font-weight:700;color:var(--purple);margin-bottom:12px}
+.section-title p{font-size:1.05rem;color:#636e72;max-width:550px;margin:0 auto}
+.blob-divider{width:100%;overflow:hidden;line-height:0}
+.blob-divider svg{width:100%;height:auto;display:block}
+/* PRICE TABLES */
+.pricing{padding:80px 5%;background:var(--white)}
+.pricing .container{max-width:1000px;margin:0 auto}
+.price-category{margin-bottom:50px}
+.price-category .cat-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.price-category .cat-header .icon-circle{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.price-category .cat-header h3{font-size:1.4rem;font-weight:700;color:var(--dark)}
+.price-table{width:100%;border-collapse:separate;border-spacing:0 8px}
+.price-table tr{background:var(--bg);border-radius:12px;transition:transform .2s}
+.price-table tr:hover{transform:scale(1.01)}
+.price-table td{padding:16px 24px;font-size:.95rem}
+.price-table td:first-child{border-radius:12px 0 0 12px;font-weight:600;color:var(--dark)}
+.price-table td:last-child{border-radius:0 12px 12px 0;text-align:right;font-weight:700;color:var(--purple);white-space:nowrap}
+.price-table .note{font-size:.8rem;color:#636e72;font-weight:400;display:block;margin-top:2px}
+.free-badge{background:var(--turquoise);color:#fff;padding:4px 14px;border-radius:50px;font-size:.8rem;font-weight:700}
+/* NZOK */
+.nzok{padding:80px 5%;background:linear-gradient(135deg,var(--turquoise),#00b5b0);color:#fff}
+.nzok .container{max-width:900px;margin:0 auto}
+.nzok .section-title h2{color:#fff}
+.nzok .section-title p{color:rgba(255,255,255,.85)}
+.nzok-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.nzok-card{background:rgba(255,255,255,.15);backdrop-filter:blur(5px);border-radius:24px;padding:32px;transition:transform .3s}
+.nzok-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.2)}
+.nzok-card svg{width:48px;height:48px;margin-bottom:14px}
+.nzok-card h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.nzok-card p{font-size:.9rem;opacity:.9;line-height:1.7}
+.nzok-card ul{list-style:none;margin-top:10px;font-size:.9rem;line-height:1.8}
+.nzok-card ul li::before{content:'';display:inline-block;width:7px;height:7px;background:var(--yellow);border-radius:50%;margin-right:8px}
+/* CTA */
+.price-cta{padding:60px 5%;background:var(--bg);text-align:center}
+.price-cta p{font-size:1.1rem;color:#636e72;margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto}
+.btn-primary{background:var(--purple);color:#fff;padding:14px 32px;border-radius:50px;font-weight:700;font-size:1rem;font-family:'Quicksand',sans-serif;border:none;cursor:pointer;transition:all .3s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(108,92,231,.4)}
+/* FOOTER */
+footer{background:var(--purple);color:#fff;padding:50px 5% 24px}
+footer .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{font-weight:700;margin-bottom:16px;font-size:1rem}
+footer p,footer a{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.8}
+footer a:hover{color:var(--yellow)}
+footer .footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.6)}
+footer .footer-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;margin-bottom:12px}
+footer .footer-logo svg{width:32px;height:32px}
+@media(max-width:900px){
+.nzok-grid{grid-template-columns:1fr}
+footer .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:var(--white);flex-direction:column;padding:20px;gap:16px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+nav ul.open{display:flex}
+.burger{display:flex}
+.page-header h1{font-size:2rem}
+.price-table td{padding:12px 14px;font-size:.88rem}
+footer .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-inner">
+<a href="index.html" class="logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#6C5CE7"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#a29bfe"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#a29bfe"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</a>
+<ul id="navMenu">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="prices.html" class="active">Ценоразпис</a></li>
+<li><a href="contact.html">Контакти</a></li>
+</ul>
+<a href="contact.html" class="cta-btn">Запази час</a>
+<button class="burger" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="Меню">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<section class="page-header">
+<h1>Ценоразпис</h1>
+<p>Прозрачни цени без скрити разходи. Инвестиция в здравата усмивка на вашето дете.</p>
+</section>
+
+<!-- PRICING -->
+<section class="pricing reveal">
+<div class="container">
+<!-- ПРЕГЛЕД -->
+<div class="price-category reveal">
+<div class="cat-header">
+<div class="icon-circle" style="background:#e8e4ff">
+<svg viewBox="0 0 40 40" fill="none" width="32" height="32"><circle cx="20" cy="16" r="8" stroke="#6C5CE7" stroke-width="2" fill="none"/><path d="M12 34 C12 27 15 23 20 23 C25 23 28 27 28 34" stroke="#6C5CE7" stroke-width="2" fill="none"/></svg>
+</div>
+<h3>Преглед и консултация</h3>
+</div>
+<table class="price-table">
+<tr><td>Първи преглед (до 3 г.)<span class="note">Запознаване с кабинета</span></td><td><span class="free-badge">Безплатно</span></td></tr>
+<tr><td>Първи преглед (над 3 г.)</td><td>40 лв</td></tr>
+<tr><td>Профилактичен преглед</td><td>30 лв</td></tr>
+<tr><td>Консултация с ортодонт</td><td>50 лв</td></tr>
+<tr><td>Панорамна рентгенова снимка</td><td>35 лв</td></tr>
+<tr><td>Секторна рентгенова снимка</td><td>15 лв</td></tr>
+</table>
+</div>
+
+<!-- ПРОФИЛАКТИКА -->
+<div class="price-category reveal">
+<div class="cat-header">
+<div class="icon-circle" style="background:#dff9f8">
+<svg viewBox="0 0 40 40" fill="none" width="32" height="32"><circle cx="20" cy="20" r="12" stroke="#00CEC9" stroke-width="2" fill="none"/><path d="M14 20 l4 4 8-8" stroke="#00CEC9" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+</div>
+<h3>Профилактика</h3>
+</div>
+<table class="price-table">
+<tr><td>Професионално почистване<span class="note">Полиране и отстраняване на плака</span></td><td>60 лв</td></tr>
+<tr><td>Флуорна апликация</td><td>30 лв</td></tr>
+<tr><td>Силант (на зъб)</td><td>40 лв</td></tr>
+<tr><td>Обучение за орална хигиена</td><td>20 лв</td></tr>
+<tr><td>Профилактичен пакет<span class="note">Преглед + почистване + флуор</span></td><td>100 лв</td></tr>
+</table>
+</div>
+
+<!-- ЛЕЧЕНИЕ -->
+<div class="price-category reveal">
+<div class="cat-header">
+<div class="icon-circle" style="background:#fff8e0">
+<svg viewBox="0 0 40 40" fill="none" width="32" height="32"><path d="M20 8 C26 8 30 14 30 22 C30 28 26 34 24 36 C22 38 20 38 20 38 C20 38 18 38 16 36 C14 34 10 28 10 22 C10 14 14 8 20 8Z" fill="none" stroke="#f0c040" stroke-width="2"/><path d="M16 20 h8 M20 16 v8" stroke="#f0c040" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<h3>Лечение</h3>
+</div>
+<table class="price-table">
+<tr><td>Пломба на млечен зъб</td><td>60 - 80 лв</td></tr>
+<tr><td>Пломба на постоянен зъб<span class="note">Композитна, избор на цвят</span></td><td>80 - 120 лв</td></tr>
+<tr><td>Лечение на пулпит (млечен зъб)</td><td>90 - 130 лв</td></tr>
+<tr><td>Лечение на пулпит (постоянен зъб)</td><td>150 - 250 лв</td></tr>
+<tr><td>Детска корона (предна)</td><td>140 лв</td></tr>
+<tr><td>Детска корона (задна, метална)</td><td>160 лв</td></tr>
+<tr><td>Инхалационна седация (N2O)<span class="note">На сеанс, добавя се към лечението</span></td><td>80 лв</td></tr>
+</table>
+</div>
+
+<!-- ОРТОДОНТИЯ -->
+<div class="price-category reveal">
+<div class="cat-header">
+<div class="icon-circle" style="background:#e8e4ff">
+<svg viewBox="0 0 40 40" fill="none" width="32" height="32"><rect x="10" y="14" width="20" height="12" rx="6" stroke="#6C5CE7" stroke-width="2" fill="none"/><line x1="16" y1="14" x2="16" y2="26" stroke="#6C5CE7" stroke-width="1.5"/><line x1="24" y1="14" x2="24" y2="26" stroke="#6C5CE7" stroke-width="1.5"/><line x1="10" y1="20" x2="30" y2="20" stroke="#6C5CE7" stroke-width="2"/></svg>
+</div>
+<h3>Ортодонтия</h3>
+</div>
+<table class="price-table">
+<tr><td>Ортодонтска консултация с план</td><td>80 лв</td></tr>
+<tr><td>Подвижен апарат (пластинка)</td><td>350 - 500 лв</td></tr>
+<tr><td>Функционален апарат</td><td>500 - 700 лв</td></tr>
+<tr><td>Метални брекети (двете челюсти)</td><td>2 200 - 2 800 лв</td></tr>
+<tr><td>Керамични брекети (двете челюсти)</td><td>2 800 - 3 500 лв</td></tr>
+<tr><td>Контролен преглед (месечен)</td><td>60 лв</td></tr>
+<tr><td>Ретейнер (след свалане)</td><td>200 лв</td></tr>
+</table>
+</div>
+
+<!-- ХИРУРГИЯ -->
+<div class="price-category reveal">
+<div class="cat-header">
+<div class="icon-circle" style="background:#dff9f8">
+<svg viewBox="0 0 40 40" fill="none" width="32" height="32"><path d="M14 14 L20 8 L26 14 L26 26 L20 32 L14 26Z" stroke="#00CEC9" stroke-width="2" fill="none"/><path d="M20 17 v6 M17 20 h6" stroke="#00CEC9" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<h3>Хирургия</h3>
+</div>
+<table class="price-table">
+<tr><td>Екстракция на млечен зъб (подвижен)</td><td>30 лв</td></tr>
+<tr><td>Екстракция на млечен зъб (неподвижен)</td><td>50 - 70 лв</td></tr>
+<tr><td>Хирургична екстракция</td><td>100 - 150 лв</td></tr>
+<tr><td>Подрязване на френулум</td><td>120 лв</td></tr>
+<tr><td>Лечение при травма<span class="note">Зависи от тежестта</span></td><td>от 80 лв</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C480,80 960,0 1440,50 L1440,80 L0,80Z" fill="#00CEC9"/></svg>
+</div>
+
+<!-- NZOK -->
+<section class="nzok reveal">
+<div class="container">
+<div class="section-title">
+<h2>Здравна каса и застраховки</h2>
+<p>Информация за покритие от НЗОК и частни застрахователи.</p>
+</div>
+<div class="nzok-grid">
+<div class="nzok-card reveal">
+<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="rgba(255,255,255,.15)"/><path d="M18 18 h12 v4H18z M16 26 h16 v2H16z M16 32 h12 v2H16z" fill="#FFEAA7"/><rect x="14" y="12" width="20" height="26" rx="3" stroke="#FFEAA7" stroke-width="2" fill="none"/></svg>
+<h3>НЗОК покритие</h3>
+<p>Работим с Националната здравноосигурителна каса. Покрити услуги за деца до 18 г.:</p>
+<ul>
+<li>1 профилактичен преглед годишно</li>
+<li>До 3 пломби годишно</li>
+<li>Екстракция на млечни зъби</li>
+<li>Неотложна дентална помощ</li>
+</ul>
+</div>
+<div class="nzok-card reveal">
+<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="rgba(255,255,255,.15)"/><path d="M24 12 l3 8h9l-7 5 2.5 8L24 27l-7.5 6 2.5-8-7-5h9z" fill="#FFEAA7"/></svg>
+<h3>Частни застраховки</h3>
+<p>Работим с водещи застрахователни компании:</p>
+<ul>
+<li>ДЗИ Здравно осигуряване</li>
+<li>Булстрад Здраве</li>
+<li>Групама Застраховане</li>
+<li>Уника Живот и Здраве</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<div class="blob-divider">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,20 C360,80 1080,10 1440,60 L1440,80 L0,80Z" fill="#f8f7ff"/></svg>
+</div>
+
+<!-- CTA -->
+<section class="price-cta reveal">
+<div class="section-title">
+<h2>Имате въпроси за цените?</h2>
+</div>
+<p>Обадете ни се или запишете час за консултация. Ще изготвим индивидуален план за лечение с точна оферта.</p>
+<a href="contact.html" class="btn-primary">Свържете се с нас</a>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div>
+<div class="footer-logo">
+<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="22" rx="12" ry="14" fill="#a29bfe"/><ellipse cx="14" cy="13" rx="5" ry="6" fill="#c4b5fd"/><ellipse cx="26" cy="13" rx="5" ry="6" fill="#c4b5fd"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><path d="M16 27 Q20 31 24 27" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+Зъбландия
+</div>
+<p>Детска дентална клиника в София, създадена с любов към малките усмивки.</p>
+</div>
+<div>
+<h4>Навигация</h4>
+<a href="index.html">Начало</a><br>
+<a href="about.html">За нас</a><br>
+<a href="services.html">Услуги</a><br>
+<a href="prices.html">Ценоразпис</a><br>
+<a href="contact.html">Контакти</a>
+</div>
+<div>
+<h4>Контакти</h4>
+<p>бул. Витоша 120, София 1000</p>
+<p>тел: 02 987 6543</p>
+<p>info@zablandia.bg</p>
+</div>
+<div>
+<h4>Работно време</h4>
+<p>Пон - Пет: 09:00 - 19:00</p>
+<p>Събота: 09:00 - 14:00</p>
+<p>Неделя: Затворено</p>
+</div>
+</div>
+<div class="footer-bottom">&copy; 2026 Зъбландия. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active')}})},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

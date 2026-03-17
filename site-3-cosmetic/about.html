@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За нас | Аурум Дентал Студио</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0D0D0D;--ivory:#F8F4F0;--gold:#B8860B;--gold-light:#D4A843;--gold-dark:#8B6914}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--black);color:var(--ivory);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.5rem 4%;display:flex;justify-content:space-between;align-items:center;background:rgba(13,13,13,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,134,11,.15)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);letter-spacing:2px}
+.nav-logo span{color:var(--ivory);font-weight:300}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ivory);opacity:.7;transition:all .3s;position:relative}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.6rem 1.8rem;border:1px solid var(--gold);color:var(--gold);font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+.menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.menu-toggle span{width:24px;height:1.5px;background:var(--gold);transition:.3s}
+.section{padding:8rem 4%}
+.section-label{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1.5rem;font-weight:400;line-height:1.2}
+.gold-line{width:60px;height:1px;background:var(--gold);margin-bottom:2rem}
+.btn-gold{display:inline-block;padding:1rem 3rem;background:var(--gold);color:var(--black);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;transition:all .4s}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 10px 40px rgba(184,134,11,.3)}
+
+/* PAGE HERO */
+.page-hero{height:60vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.page-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1600&q=80') center/cover;opacity:.2;filter:brightness(.4)}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.5),rgba(13,13,13,.95))}
+.page-hero-content{position:relative;z-index:1}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);color:var(--gold);font-weight:400;margin-bottom:1rem}
+.page-hero p{color:rgba(248,244,240,.5);font-size:1.1rem;font-weight:300;max-width:600px;margin:0 auto}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto}
+.story-text p{color:rgba(248,244,240,.6);line-height:2;font-weight:300;margin-bottom:1.5rem}
+.story-img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(184,134,11,.2)}
+.story-stat{display:flex;gap:3rem;margin-top:2rem}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold)}
+.stat-label{font-size:.75rem;letter-spacing:1px;color:rgba(248,244,240,.4);text-transform:uppercase;margin-top:.3rem}
+
+/* HORIZONTAL GALLERY */
+.gallery-section{padding:6rem 0;overflow:hidden}
+.gallery-scroll{display:flex;gap:1.5rem;overflow-x:auto;padding:0 4%;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gallery-scroll::-webkit-scrollbar{display:none}
+.gallery-item{flex:0 0 350px;aspect-ratio:4/3;scroll-snap-align:start;position:relative;overflow:hidden;border:1px solid rgba(184,134,11,.15)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item .gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(transparent,rgba(13,13,13,.9));font-size:.8rem;letter-spacing:1px;color:var(--gold)}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+.team-card{position:relative;overflow:hidden;border:1px solid rgba(184,134,11,.1);transition:all .5s}
+.team-card:hover{border-color:rgba(184,134,11,.4);transform:translateY(-5px)}
+.team-card img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(30%);transition:filter .5s}
+.team-card:hover img{filter:grayscale(0)}
+.team-info{padding:1.5rem;background:var(--black)}
+.team-name{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.3rem}
+.team-role{font-size:.75rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.5rem}
+.team-desc{font-size:.8rem;color:rgba(248,244,240,.4);line-height:1.6;font-weight:300}
+
+/* PHILOSOPHY */
+.philosophy{background:#080808;text-align:center}
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;max-width:1000px;margin:3rem auto 0}
+.phil-item{padding:2rem}
+.phil-icon{width:48px;height:48px;margin:0 auto 1.5rem;color:var(--gold)}
+.phil-item h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.8rem;font-weight:400}
+.phil-item p{font-size:.85rem;color:rgba(248,244,240,.5);line-height:1.7;font-weight:300}
+
+/* CERTIFICATIONS */
+.cert-row{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem;margin-top:3rem}
+.cert-item{text-align:center;padding:2rem;border:1px solid rgba(184,134,11,.1);min-width:200px;transition:border-color .3s}
+.cert-item:hover{border-color:var(--gold)}
+.cert-item svg{width:40px;height:40px;color:var(--gold);margin-bottom:1rem}
+.cert-item h4{font-family:'Playfair Display',serif;font-size:.95rem;margin-bottom:.4rem;font-weight:400}
+.cert-item p{font-size:.75rem;color:rgba(248,244,240,.4);font-weight:300}
+
+/* TECH */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;max-width:1100px;margin:3rem auto 0}
+.tech-card{padding:2rem;border:1px solid rgba(184,134,11,.1);background:rgba(184,134,11,.02)}
+.tech-card h3{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:.5rem;color:var(--gold);font-weight:400}
+.tech-card p{font-size:.85rem;color:rgba(248,244,240,.5);line-height:1.7;font-weight:300}
+
+footer{border-top:1px solid rgba(184,134,11,.15);padding:4rem 4% 2rem;background:var(--black)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:1rem}
+.footer-desc{font-size:.85rem;color:rgba(248,244,240,.4);line-height:1.7;font-weight:300}
+.footer-heading{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.8rem}
+.footer-links a,.footer-links li{font-size:.85rem;color:rgba(248,244,240,.5);font-weight:300}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(184,134,11,.1);font-size:.75rem;color:rgba(248,244,240,.3)}
+
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(13,13,13,.98);flex-direction:column;padding:2rem 4%;gap:1.5rem}
+  .nav-links.open{display:flex}
+  .nav-cta{display:none}
+  .menu-toggle{display:flex}
+  .story-grid{grid-template-columns:1fr}
+  .phil-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .gallery-item{flex:0 0 280px}
+  .story-stat{flex-direction:column;gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">AURUM <span>DENTAL STUDIO</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Начало</a></li>
+    <li><a href="about.html" class="active">За нас</a></li>
+    <li><a href="services.html">Услуги</a></li>
+    <li><a href="prices.html">Ценоразпис</a></li>
+    <li><a href="contact.html">Контакти</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Запази час</a>
+  <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label">Нашата история</div>
+    <h1>За <em>нас</em></h1>
+    <p>Повече от десетилетие посветено на изкуството на безупречната усмивка.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section reveal">
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="section-label">Нашата история</div>
+      <div class="gold-line"></div>
+      <div class="section-title">Където наука среща <em>изкуство</em></div>
+      <p>Аурум Дентал Студио е основано през 2012 година с визията да предефинира стандартите в козметичната дентална медицина в България. Името ни идва от латинското "aurum" — злато — символ на съвършенство и трайност.</p>
+      <p>Нашият подход съчетава артистичната визия с медицинска прецизност. Всяка усмивка, която създаваме, е резултат от задълбочен анализ, дигитално планиране и ръчна изработка от най-добрите зъботехнически лаборатории в Европа.</p>
+      <p>Разположени в сърцето на София, на бул. Витоша, ние привличаме пациенти от цяла Европа, които търсят безкомпромисно качество и луксозно обслужване.</p>
+      <div class="story-stat">
+        <div><div class="stat-num">14+</div><div class="stat-label">Години опит</div></div>
+        <div><div class="stat-num">8 000+</div><div class="stat-label">Усмивки</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-label">Доволни пациенти</div></div>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&q=80" alt="Интериор на Аурум Дентал" class="story-img">
+  </div>
+</section>
+
+<!-- HORIZONTAL GALLERY -->
+<section class="gallery-section reveal">
+  <div style="padding:0 4%;margin-bottom:3rem">
+    <div class="section-label">Нашето пространство</div>
+    <div class="gold-line"></div>
+    <div class="section-title">Една клиника, създадена за <em>комфорт</em></div>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80" alt="Рецепция">
+      <div class="gallery-caption">Рецепция</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Лечебен кабинет">
+      <div class="gallery-caption">Лечебен кабинет</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=600&q=80" alt="Зона за консултации">
+      <div class="gallery-caption">Зона за консултации</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Дигитална лаборатория">
+      <div class="gallery-caption">Дигитална лаборатория</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Зона за релакс">
+      <div class="gallery-caption">Зона за релакс</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80" alt="Стерилизационен център">
+      <div class="gallery-caption">Стерилизационен център</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section reveal" style="background:#080808">
+  <div style="text-align:center;margin-bottom:4rem">
+    <div class="section-label">Екипът</div>
+    <div class="gold-line" style="margin:0 auto 2rem"></div>
+    <div class="section-title">Майсторите зад вашата <em>усмивка</em></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Д-р Александър Димитров">
+      <div class="team-info">
+        <div class="team-name">Д-р Александър Димитров</div>
+        <div class="team-role">Основател & Водещ специалист</div>
+        <div class="team-desc">Козметична дентална медицина, порцеланови фасети. 18 години опит.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="Д-р Виктория Иванова">
+      <div class="team-info">
+        <div class="team-name">Д-р Виктория Иванова</div>
+        <div class="team-role">Естетична дентална медицина</div>
+        <div class="team-desc">Специалист по дигитален дизайн на усмивки и минимално инвазивни процедури.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80" alt="Д-р Борислав Тодоров">
+      <div class="team-info">
+        <div class="team-name">Д-р Борислав Тодоров</div>
+        <div class="team-role">Имплантология</div>
+        <div class="team-desc">Сертифициран от Straumann и Nobel Biocare. Над 3000 успешни имплантации.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1594824476967-48c8b964e05a?w=400&q=80" alt="Д-р Радослава Маринова">
+      <div class="team-info">
+        <div class="team-name">Д-р Радослава Маринова</div>
+        <div class="team-role">Ортодонтия</div>
+        <div class="team-desc">Invisalign Diamond Provider. Специалист по невидими ортодонтски решения.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80" alt="Д-р Калоян Николов">
+      <div class="team-info">
+        <div class="team-name">Д-р Калоян Николов</div>
+        <div class="team-role">Пародонтология</div>
+        <div class="team-desc">Лазерна пародонтална терапия. Десневи корекции за перфектна усмивка.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=400&q=80" alt="Д-р Десислава Христова">
+      <div class="team-info">
+        <div class="team-name">Д-р Десислава Христова</div>
+        <div class="team-role">Ендодонтия</div>
+        <div class="team-desc">Микроскопско ендодонтско лечение с най-високи стандарти за успеваемост.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80" alt="Георги Стоянов">
+      <div class="team-info">
+        <div class="team-name">Георги Стоянов</div>
+        <div class="team-role">Главен зъботехник</div>
+        <div class="team-desc">Майстор керамик с обучение в Германия. Ръчна изработка на всяка реставрация.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80" alt="Ана Василева">
+      <div class="team-info">
+        <div class="team-name">Ана Василева</div>
+        <div class="team-role">Координатор пациенти</div>
+        <div class="team-desc">Вашият личен гид през целия процес на трансформация. Говори английски и немски.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section philosophy reveal">
+  <div class="section-label">Философия</div>
+  <div class="gold-line" style="margin:0 auto 2rem"></div>
+  <div class="section-title">Философията на <em>красотата</em></div>
+  <div class="phil-grid">
+    <div class="phil-item">
+      <svg class="phil-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 7"/></svg>
+      <h3>Прецизност</h3>
+      <p>Всеки милиметър има значение. Използваме дигитално планиране и микроскопски техники за безупречна точност.</p>
+    </div>
+    <div class="phil-item">
+      <svg class="phil-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 6C14 6 8 14 8 24s6 18 16 18 16-8 16-18S34 6 24 6z"/><path d="M16 20c0-4 3.5-8 8-8s8 4 8 8"/></svg>
+      <h3>Артистичност</h3>
+      <p>Дентална медицина, която е изкуство. Всяка усмивка е уникално произведение, съобразено с индивидуалните черти на лицето.</p>
+    </div>
+    <div class="phil-item">
+      <svg class="phil-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 4l5.5 11 12.5 2-9 8.5L35 38l-11-6-11 6 2-12.5-9-8.5 12.5-2z"/></svg>
+      <h3>Съвършенство</h3>
+      <p>Не спираме, докато резултатът не надмине очакванията. Перфекционизмът е нашата норма, не изключение.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section reveal">
+  <div style="text-align:center">
+    <div class="section-label">Сертификати</div>
+    <div class="gold-line" style="margin:0 auto 2rem"></div>
+    <div class="section-title">Международно <em>признание</em></div>
+  </div>
+  <div class="cert-row">
+    <div class="cert-item">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="20" r="14"/><path d="M16 32l-2 14 10-5 10 5-2-14"/></svg>
+      <h4>ISO 9001:2015</h4>
+      <p>Система за управление на качеството</p>
+    </div>
+    <div class="cert-item">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 18h36"/><circle cx="24" cy="30" r="6"/></svg>
+      <h4>Invisalign Diamond</h4>
+      <p>Най-висок клас Invisalign доставчик</p>
+    </div>
+    <div class="cert-item">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 4l5.5 11 12.5 2-9 8.5L35 38l-11-6-11 6 2-12.5-9-8.5 12.5-2z"/></svg>
+      <h4>Straumann Partner</h4>
+      <p>Сертифициран Straumann партньор</p>
+    </div>
+    <div class="cert-item">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="18"/><path d="M18 24l4 4 8-8"/></svg>
+      <h4>EAED Member</h4>
+      <p>Европейска академия по естетична дентална медицина</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="section reveal" style="background:#080808">
+  <div style="text-align:center;margin-bottom:3rem">
+    <div class="section-label">Технологии</div>
+    <div class="gold-line" style="margin:0 auto 2rem"></div>
+    <div class="section-title">Иновации за <em>перфектни резултати</em></div>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h3>3D CBCT скенер</h3>
+      <p>Тримерна компютърна томография за прецизна диагностика и планиране на имплантологични процедури.</p>
+    </div>
+    <div class="tech-card">
+      <h3>Интраорален скенер iTero</h3>
+      <p>Дигитални отпечатъци без неприятни лъжици. Моментален 3D модел на вашите зъби.</p>
+    </div>
+    <div class="tech-card">
+      <h3>CAD/CAM CEREC система</h3>
+      <p>Изработка на керамични реставрации в рамките на едно посещение с компютърна точност.</p>
+    </div>
+    <div class="tech-card">
+      <h3>Дигитален дизайн на усмивка</h3>
+      <p>Digital Smile Design — виждате крайния резултат преди началото на лечението.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">AURUM DENTAL STUDIO</div>
+      <p class="footer-desc">Луксозна козметична дентална клиника в сърцето на София. Създаваме безупречни усмивки от 2012 година.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Навигация</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Контакти</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Услуги</div>
+      <ul class="footer-links">
+        <li><a href="services.html">Порцеланови фасети</a></li>
+        <li><a href="services.html">Избелване</a></li>
+        <li><a href="services.html">Имплантология</a></li>
+        <li><a href="services.html">Пълна усмивка</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Контакти</div>
+      <ul class="footer-links">
+        <li>бул. Витоша 89, София</li>
+        <li>+359 2 987 6543</li>
+        <li>info@aurumdental.bg</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Аурум Дентал Студио. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active')}})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelector('.menu-toggle')?.addEventListener('click',function(){document.querySelector('.nav-links').classList.toggle('open')});
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дентал Прецизион | Дигитална стоматология от ново поколение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--graphite:#2D3436;--mint:#00B894;--light:#DFE6E9;--white:#FFFFFF;--mint-dark:#00a381;--graphite-light:#636e72}
+body{font-family:'IBM Plex Sans',sans-serif;color:var(--graphite);background:var(--white);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'DM Serif Display',serif;font-weight:400}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--light);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--graphite)}
+.nav-logo svg{width:32px;height:32px}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--graphite-light);transition:color .3s;letter-spacing:.02em}
+.nav-links a:hover,.nav-links a.active{color:var(--mint)}
+.nav-cta{background:var(--mint);color:var(--white);padding:.55rem 1.3rem;border-radius:4px;font-weight:600;font-size:.85rem;transition:background .3s}
+.nav-cta:hover{background:var(--mint-dark)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:24px;height:2px;background:var(--graphite);transition:.3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 2rem 60px;position:relative;overflow:hidden;background:var(--graphite)}
+.hero-grid{position:absolute;inset:0;opacity:.06}
+.hero-grid svg{width:100%;height:100%}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,184,148,.12);border:1px solid rgba(0,184,148,.25);color:var(--mint);padding:.4rem 1rem;border-radius:2px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-size:3.4rem;color:var(--white);line-height:1.1;margin-bottom:1.5rem}
+.hero h1 span{color:var(--mint)}
+.hero-desc{color:var(--light);font-size:1.1rem;line-height:1.7;margin-bottom:2rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--mint);color:var(--white);padding:.85rem 2rem;border-radius:4px;font-weight:600;font-size:.95rem;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{background:var(--mint-dark);transform:translateY(-2px)}
+.btn-outline{border:1px solid rgba(255,255,255,.25);color:var(--white);padding:.85rem 2rem;border-radius:4px;font-weight:500;font-size:.95rem;transition:all .3s}
+.btn-outline:hover{border-color:var(--mint);color:var(--mint)}
+.hero-img{position:relative;border-radius:6px;overflow:hidden}
+.hero-img img{width:100%;height:500px;object-fit:cover;border-radius:6px}
+.hero-img::after{content:'';position:absolute;inset:0;border:1px solid rgba(0,184,148,.3);border-radius:6px;pointer-events:none}
+.hero-badge{position:absolute;bottom:1.5rem;left:1.5rem;background:rgba(45,52,54,.9);backdrop-filter:blur(8px);color:var(--white);padding:1rem 1.2rem;border-radius:4px;display:flex;align-items:center;gap:.8rem;font-size:.85rem}
+.hero-badge svg{color:var(--mint)}
+
+/* STATS */
+.stats{background:var(--white);padding:5rem 2rem;border-bottom:1px solid var(--light)}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.stat-card{text-align:center;padding:2rem;border:1px solid var(--light);border-radius:4px;transition:border-color .3s}
+.stat-card:hover{border-color:var(--mint)}
+.stat-num{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--mint);line-height:1}
+.stat-label{font-size:.85rem;color:var(--graphite-light);margin-top:.5rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+
+/* TECH */
+.tech{padding:6rem 2rem;background:var(--graphite)}
+.section-head{text-align:center;max-width:600px;margin:0 auto 3.5rem}
+.section-tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:.8rem}
+.section-head h2{font-size:2.5rem;margin-bottom:1rem}
+.section-head p{color:var(--graphite-light);font-size:1rem}
+.tech .section-head h2{color:var(--white)}
+.tech .section-head p{color:rgba(223,230,233,.7)}
+.tech-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem}
+.tech-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:2rem 1.2rem;text-align:center;transition:all .3s}
+.tech-card:hover{border-color:var(--mint);background:rgba(0,184,148,.06);transform:translateY(-4px)}
+.tech-card svg{width:48px;height:48px;margin:0 auto 1rem;color:var(--mint)}
+.tech-card h4{color:var(--white);font-size:1.05rem;margin-bottom:.5rem}
+.tech-card p{color:rgba(223,230,233,.6);font-size:.8rem;line-height:1.5}
+
+/* SERVICES */
+.services{padding:6rem 2rem;background:var(--white)}
+.serv-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.serv-card{padding:2rem;border:1px solid var(--light);border-radius:4px;transition:all .3s;position:relative;overflow:hidden}
+.serv-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--mint);opacity:0;transition:opacity .3s}
+.serv-card:hover{border-color:var(--mint);transform:translateY(-4px)}
+.serv-card:hover::before{opacity:1}
+.serv-card svg{width:36px;height:36px;color:var(--mint);margin-bottom:1rem}
+.serv-card h4{font-size:1.15rem;margin-bottom:.6rem}
+.serv-card p{color:var(--graphite-light);font-size:.88rem;line-height:1.6}
+.serv-card .serv-link{display:inline-flex;align-items:center;gap:.3rem;color:var(--mint);font-size:.85rem;font-weight:600;margin-top:1rem;transition:gap .3s}
+.serv-card:hover .serv-link{gap:.6rem}
+
+/* CERTS */
+.certs{padding:4rem 2rem;background:var(--light);text-align:center}
+.certs h3{font-size:1rem;color:var(--graphite-light);font-family:'IBM Plex Sans',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
+.certs-row{max-width:900px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:3rem;flex-wrap:wrap}
+.cert-badge{display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.6;transition:opacity .3s}
+.cert-badge:hover{opacity:1}
+.cert-badge svg{width:48px;height:48px;color:var(--graphite)}
+.cert-badge span{font-size:.75rem;font-weight:600;color:var(--graphite-light);letter-spacing:.04em}
+
+/* TESTIMONIALS */
+.testimonials{padding:6rem 2rem;background:var(--white)}
+.test-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.test-card{padding:2rem;background:var(--white);border:1px solid var(--light);border-radius:4px}
+.test-stars{display:flex;gap:.2rem;margin-bottom:1rem}
+.test-stars svg{width:16px;height:16px;color:var(--mint)}
+.test-card blockquote{font-size:.92rem;color:var(--graphite);line-height:1.7;margin-bottom:1.2rem;font-style:italic}
+.test-author{display:flex;align-items:center;gap:.8rem}
+.test-avatar{width:40px;height:40px;border-radius:50%;background:var(--light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--mint)}
+.test-name{font-weight:600;font-size:.88rem}
+.test-role{font-size:.78rem;color:var(--graphite-light)}
+
+/* CTA */
+.cta-section{padding:5rem 2rem;background:var(--graphite);text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;border:1px solid rgba(0,184,148,.1);border-radius:50%}
+.cta-section h2{font-size:2.4rem;color:var(--white);margin-bottom:1rem}
+.cta-section p{color:rgba(223,230,233,.7);font-size:1.05rem;max-width:500px;margin:0 auto 2rem}
+
+/* FOOTER */
+footer{background:#1a1f21;padding:4rem 2rem 2rem;color:rgba(223,230,233,.6)}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:3rem}
+.footer-brand h3{color:var(--white);font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:.8rem}
+.footer-brand p{font-size:.88rem;line-height:1.6;max-width:280px}
+footer h4{color:var(--white);font-size:.85rem;font-family:'IBM Plex Sans',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+footer ul{list-style:none}
+footer ul li{margin-bottom:.5rem}
+footer ul a{font-size:.88rem;transition:color .3s}
+footer ul a:hover{color:var(--mint)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;text-align:center;font-size:.8rem}
+
+/* MOBILE */
+@media(max-width:1024px){
+.hero-inner{grid-template-columns:1fr}
+.hero-img{display:none}
+.hero h1{font-size:2.6rem}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.tech-grid{grid-template-columns:repeat(3,1fr)}
+.serv-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--white);flex-direction:column;padding:1.5rem;gap:1rem;border-bottom:1px solid var(--light)}
+.nav-links.open{display:flex}
+.burger{display:flex}
+.hero h1{font-size:2rem}
+.stats-grid{grid-template-columns:1fr 1fr}
+.tech-grid{grid-template-columns:1fr 1fr}
+.serv-grid{grid-template-columns:1fr}
+.test-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.certs-row{gap:1.5rem}
+}
+@media(max-width:480px){
+.stats-grid{grid-template-columns:1fr}
+.tech-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<a href="index.html" class="nav-logo">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><line x1="16" y1="4" x2="16" y2="28"/><line x1="4" y1="16" x2="28" y2="16"/><circle cx="16" cy="16" r="5" stroke="#00B894"/></svg>
+Дентал Прецизион
+</a>
+<ul class="nav-links">
+<li><a href="index.html" class="active">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="prices.html">Ценоразпис</a></li>
+<li><a href="contact.html" class="nav-cta">Запази час</a></li>
+</ul>
+<button class="burger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+<span></span><span></span><span></span>
+</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-grid">
+<svg width="100%" height="100%"><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+</div>
+<div class="hero-inner">
+<div>
+<div class="hero-tag">
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="7,1 9,5 13,5 10,8 11,12 7,10 3,12 4,8 1,5 5,5"/></svg>
+Дигитална стоматология
+</div>
+<h1>Прецизност от <span>микрон</span> до усмивка</h1>
+<p class="hero-desc">Клиника с пълен дигитален работен процес: от 3D скениране и планиране до CAD/CAM изработка. Всяка процедура е навигирана с точност до 0.1 мм.</p>
+<div class="hero-btns">
+<a href="contact.html" class="btn-primary">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+Запази час
+</a>
+<a href="services.html" class="btn-outline">Нашите технологии</a>
+</div>
+</div>
+<div class="hero-img">
+<img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&h=500&fit=crop" alt="Модерен дентален кабинет">
+<div class="hero-badge">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+<div>
+<div style="font-weight:600">ISO 9001:2015</div>
+<div style="font-size:.75rem;color:var(--light)">Сертифицирано качество</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section class="stats reveal">
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-num">15 000+</div>
+<div class="stat-label">Имплантирани единици</div>
+</div>
+<div class="stat-card">
+<div class="stat-num">0.1 мм</div>
+<div class="stat-label">Точност на навигация</div>
+</div>
+<div class="stat-card">
+<div class="stat-num">98.7%</div>
+<div class="stat-label">Успеваемост импланти</div>
+</div>
+<div class="stat-card">
+<div class="stat-num">12</div>
+<div class="stat-label">Години цифров опит</div>
+</div>
+</div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="tech reveal">
+<div class="section-head">
+<div class="section-tag">Технологии</div>
+<h2>Пълен дигитален работен процес</h2>
+<p>Инвестираме в най-модерното оборудване, за да осигурим максимална прецизност и комфорт.</p>
+</div>
+<div class="tech-grid">
+<div class="tech-card">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="32" height="32" rx="3"/><circle cx="24" cy="24" r="8"/><line x1="24" y1="8" x2="24" y2="16"/><line x1="24" y1="32" x2="24" y2="40"/><line x1="8" y1="24" x2="16" y2="24"/><line x1="32" y1="24" x2="40" y2="24"/></svg>
+<h4>CEREC Primescan</h4>
+<p>Интраорално 3D сканиране за дигитален отпечатък без лъжици</p>
+</div>
+<div class="tech-card">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 38V10a2 2 0 012-2h32a2 2 0 012 2v28"/><polyline points="14,28 20,20 26,25 34,16"/><circle cx="14" cy="16" r="2"/></svg>
+<h4>3D CBCT скенер</h4>
+<p>Обемна томография с ниска доза радиация и висока резолюция</p>
+</div>
+<div class="tech-card">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="6" width="28" height="36" rx="2"/><line x1="16" y1="14" x2="32" y2="14"/><line x1="16" y1="20" x2="32" y2="20"/><line x1="16" y1="26" x2="28" y2="26"/><circle cx="24" cy="34" r="3"/></svg>
+<h4>CAD/CAM система</h4>
+<p>Проектиране и фрезоване на реставрации в деня на визитата</p>
+</div>
+<div class="tech-card">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="24" y1="4" x2="24" y2="44"/><circle cx="24" cy="14" r="4"/><path d="M20 24h8"/><path d="M16 34l8-4 8 4"/></svg>
+<h4>Дентален лазер</h4>
+<p>Er:YAG и диоден лазер за минимално инвазивни процедури</p>
+</div>
+<div class="tech-card">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/><line x1="24" y1="2" x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/><line x1="2" y1="24" x2="8" y2="24"/><line x1="40" y1="24" x2="46" y2="24"/></svg>
+<h4>Навигирана хирургия</h4>
+<p>Хирургически шаблони за точно позициониране на имплантите</p>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal">
+<div class="section-head">
+<div class="section-tag">Услуги</div>
+<h2>Дигитални решения за всеки случай</h2>
+<p>Пълна гама от стоматологични услуги, базирани на доказателства и прецизност.</p>
+</div>
+<div class="serv-grid">
+<div class="serv-card">
+<svg viewBox="0 0 36 36" fill="none" stroke="#00B894" stroke-width="1.5"><rect x="6" y="14" width="24" height="16" rx="2"/><path d="M14 14V10a4 4 0 018 0v4"/><circle cx="18" cy="22" r="2"/></svg>
+<h4>Дигитална имплантология</h4>
+<p>3D планиране, навигирано поставяне и незабавно натоварване с CAD/CAM корони.</p>
+<a href="services.html" class="serv-link">Научете повече <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+<div class="serv-card">
+<svg viewBox="0 0 36 36" fill="none" stroke="#00B894" stroke-width="1.5"><rect x="4" y="4" width="28" height="28" rx="2"/><path d="M4 14h28M14 4v28"/><circle cx="24" cy="24" r="4"/></svg>
+<h4>CAD/CAM протезиране</h4>
+<p>Керамични и циркониеви реставрации, проектирани и изработени в клиниката.</p>
+<a href="services.html" class="serv-link">Научете повече <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+<div class="serv-card">
+<svg viewBox="0 0 36 36" fill="none" stroke="#00B894" stroke-width="1.5"><path d="M18 4v28M4 18h28"/><circle cx="18" cy="18" r="12"/><circle cx="18" cy="18" r="4"/></svg>
+<h4>3D навигирана хирургия</h4>
+<p>Прецизни хирургични шаблони за безопасно и предвидимо лечение.</p>
+<a href="services.html" class="serv-link">Научете повече <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+<div class="serv-card">
+<svg viewBox="0 0 36 36" fill="none" stroke="#00B894" stroke-width="1.5"><line x1="18" y1="2" x2="18" y2="34"/><circle cx="18" cy="10" r="3"/><path d="M12 26l6-4 6 4"/></svg>
+<h4>Лазерна терапия</h4>
+<p>Минимално инвазивно лечение на меки тъкани и кариеси с дентален лазер.</p>
+<a href="services.html" class="serv-link">Научете повече <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+<div class="serv-card">
+<svg viewBox="0 0 36 36" fill="none" stroke="#00B894" stroke-width="1.5"><path d="M8 28c0-8 4-14 10-22"/><path d="M28 28c0-8-4-14-10-22"/><path d="M8 28h20"/></svg>
+<h4>Естетична стоматология</h4>
+<p>Дигитален дизайн на усмивка, фасети и професионално избелване.</p>
+<a href="services.html" class="serv-link">Научете повече <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+<div class="serv-card">
+<svg viewBox="0 0 36 36" fill="none" stroke="#00B894" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="5"/><line x1="18" y1="4" x2="18" y2="13"/><line x1="18" y1="23" x2="18" y2="32"/></svg>
+<h4>Микроскопска ендодонтия</h4>
+<p>Коренови лечения под микроскоп с 25x увеличение за пълен контрол.</p>
+<a href="services.html" class="serv-link">Научете повече <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs reveal">
+<h3>Официални партньорства и сертификации</h3>
+<div class="certs-row">
+<div class="cert-badge">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="20" r="14"/><path d="M16 32l-2 14 10-5 10 5-2-14"/><path d="M18 16l6 4 6-4v8l-6 4-6-4z"/></svg>
+<span>Straumann</span>
+</div>
+<div class="cert-badge">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="8" y="8" width="32" height="32" rx="16"/><path d="M20 18v12M28 18v12M18 24h12"/></svg>
+<span>Nobel Biocare</span>
+</div>
+<div class="cert-badge">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 38c4-8 8-28 16-28s12 20 16 28"/><line x1="12" y1="30" x2="36" y2="30"/></svg>
+<span>Invisalign</span>
+</div>
+<div class="cert-badge">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="36" height="36" rx="3"/><circle cx="24" cy="24" r="10"/><path d="M20 24l3 3 5-6"/></svg>
+<span>Sirona CEREC</span>
+</div>
+<div class="cert-badge">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 4l5 10h11l-8 7 3 11-11-6-11 6 3-11-8-7h11z"/></svg>
+<span>ISO 9001:2015</span>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal">
+<div class="section-head">
+<div class="section-tag">Отзиви</div>
+<h2>Какво казват нашите пациенти</h2>
+</div>
+<div class="test-grid">
+<div class="test-card">
+<div class="test-stars">
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+</div>
+<blockquote>"Имплантите ми бяха поставени с навигиран шаблон за 40 минути. Нулева болка, перфектен резултат. Технологията тук е на световно ниво."</blockquote>
+<div class="test-author">
+<div class="test-avatar">ГП</div>
+<div><div class="test-name">Георги Петков</div><div class="test-role">Пациент, имплантология</div></div>
+</div>
+</div>
+<div class="test-card">
+<div class="test-stars">
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+</div>
+<blockquote>"CEREC короната ми беше готова за час. Сканиране, проектиране на екран, фрезоване пред очите ми. Невероятно преживяване."</blockquote>
+<div class="test-author">
+<div class="test-avatar">МД</div>
+<div><div class="test-name">Мария Димитрова</div><div class="test-role">Пациент, CAD/CAM протезиране</div></div>
+</div>
+</div>
+<div class="test-card">
+<div class="test-stars">
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+<svg viewBox="0 0 16 16" fill="#00B894"><polygon points="8,1 10,6 15,6 11,9 12,14 8,11 4,14 5,9 1,6 6,6"/></svg>
+</div>
+<blockquote>"Лазерното лечение на венците беше безболезнено. Д-р Тодоров обясни всяка стъпка на процеса с невероятно внимание."</blockquote>
+<div class="test-author">
+<div class="test-avatar">ИС</div>
+<div><div class="test-name">Ивайло Стоянов</div><div class="test-role">Пациент, лазерна терапия</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+<h2>Готови за дигитална дентална грижа?</h2>
+<p>Запишете се за безплатна консултация и 3D сканиране. Вижте вашия лечебен план преди да започнем.</p>
+<a href="contact.html" class="btn-primary">Запази час онлайн</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>Дентал Прецизион</h3>
+<p>Дигитална стоматологична клиника с пълен CAD/CAM работен процес. Прецизност, технология, резултати.</p>
+</div>
+<div>
+<h4>Навигация</h4>
+<ul>
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="prices.html">Ценоразпис</a></li>
+<li><a href="contact.html">Контакти</a></li>
+</ul>
+</div>
+<div>
+<h4>Услуги</h4>
+<ul>
+<li><a href="services.html">Имплантология</a></li>
+<li><a href="services.html">CAD/CAM</a></li>
+<li><a href="services.html">Лазерна терапия</a></li>
+<li><a href="services.html">Ортодонтия</a></li>
+<li><a href="services.html">Ендодонтия</a></li>
+</ul>
+</div>
+<div>
+<h4>Контакти</h4>
+<ul>
+<li>бул. Витоша 128, София</li>
+<li>+359 2 987 6543</li>
+<li>info@dentalprecision.bg</li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">&copy; 2026 Дентал Прецизион. Всички права запазени.</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
